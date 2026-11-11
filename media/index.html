@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Quellberg Invoice Review</title>
+  <meta name="description" content="Supplier-invoice review agent. Open the app, or read the code." />
+  <link rel="canonical" href="https://shyam-gupta-chiliveri.github.io/invoice-review-agent/media/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Quellberg Invoice Review" />
+  <meta property="og:description" content="Extraction, validation, and an IBAN ring across vendors. Open the app or the code." />
+  <meta property="og:url" content="https://shyam-gupta-chiliveri.github.io/invoice-review-agent/media/" />
+  <meta property="og:image" content="https://shyam-gupta-chiliveri.github.io/invoice-review-agent/media/og.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      font-family: Inter, system-ui, sans-serif;
+      background: #0c0c0e;
+      color: #f4f4f5;
+      padding: 32px 16px;
+    }
+    .card {
+      width: min(560px, 100%);
+      background: #16161a;
+      border: 1px solid #2a2a32;
+      border-radius: 16px;
+      padding: 32px 28px 28px;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; margin-bottom: 22px; font-size: 14px; }
+    .mark {
+      width: 34px; height: 34px; border-radius: 8px;
+      display: grid; place-items: center;
+      background: linear-gradient(135deg, #8b5cf6, #6d28d9);
+      font-weight: 800; font-size: 12px;
+    }
+    .brand b {
+      background: linear-gradient(90deg, #a78bfa, #c4b5fd);
+      -webkit-background-clip: text; background-clip: text; color: transparent;
+    }
+    .brand span { color: #a1a1aa; font-weight: 400; }
+    h1 { font-size: 28px; letter-spacing: -0.4px; margin-bottom: 10px; }
+    p { color: #a1a1aa; font-size: 15px; line-height: 1.6; margin-bottom: 22px; }
+    .row { display: flex; gap: 10px; flex-wrap: wrap; }
+    a.btn {
+      display: inline-flex; align-items: center; justify-content: center;
+      height: 44px; padding: 0 18px; border-radius: 8px;
+      text-decoration: none; font-weight: 600; font-size: 14px;
+    }
+    a.primary { background: #7c3aed; color: #fff; }
+    a.primary:hover { background: #6d28d9; }
+    a.ghost { border: 1px solid #3f3f46; color: #f4f4f5; }
+    a.ghost:hover { border-color: #a78bfa; }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <div class="brand"><div class="mark">DA</div><div><b>DECAID</b> <span>· Quellberg AP</span></div></div>
+    <h1>Invoice review</h1>
+    <p>Extraction reads the document. Validation checks the order, the amounts, and the VAT. The IBAN ring flags one account used by different vendors. The rules return approve or investigate.</p>
+    <div class="row">
+      <a class="btn primary" href="https://shyam-gupta-chiliveri.github.io/invoice-review-agent/">Open the app</a>
+      <a class="btn ghost" href="https://github.com/Shyam-Gupta-Chiliveri/invoice-review-agent">View the code</a>
+    </div>
+  </main>
+</body>
+</html>
