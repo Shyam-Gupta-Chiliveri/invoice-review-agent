@@ -19,8 +19,9 @@ from datetime import datetime
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from extract import DOC_EXT, read_document  # noqa: E402
-from rules import check, decide, eur, load_orders  # noqa: E402
+from extract import DOC_EXT  # noqa: E402
+from pipeline import run_review  # noqa: E402
+from rules import eur, load_orders  # noqa: E402
 
 SKILL_DIR = Path(__file__).resolve().parent.parent
 
@@ -67,15 +68,9 @@ def main(argv=None):
     files = sorted(p for p in folder.iterdir() if p.suffix.lower() in DOC_EXT and not p.name.startswith("."))
     if not files:
         sys.exit(f"No receipts in {folder}")
-    docs = [read_document(p, extracted, ocr=not a.no_ocr) for p in files]
-
-    results = []
-    for d in docs:
-        others = [o for o in docs if o is not d and not o["needs_reading"]]
-        findings = check(d, others, orders)
-        verdict = decide(d, findings)
-        results.append({**verdict, "file": d["file"], "read_by": d["source"], "document": {k: v for k, v in d.items() if k != "file"},
-                        "findings": findings})
+    reviewed = run_review(files, extracted, orders, ocr=not a.no_ocr)
+    results = reviewed["results"]
+    graph_export = reviewed["graph_export"]
 
     # ── outputs ──
     with open(out / "results.csv", "w", newline="", encoding="utf-8") as fh:
@@ -87,13 +82,22 @@ def main(argv=None):
             w.writerow([r["file"], r["decision"], r["priority"], d["vendor"] or "", d["invoice_number"] or "", d["date"] or "",
                         d["po"] or "", "" if d["gross"] is None else f"{d['gross']:.2f}", issues, r["summary"]])
     meta = {"run_at": datetime.now().isoformat(timespec="seconds"), "folder": str(folder), "orders": str(orders_path),
+            "pipeline": "langchain: extract | knowledge-graph | rules",
+            "graph": graph_export["counts"],
             "documents": len(results), "approve": sum(r["decision"] == "APPROVE" for r in results),
             "investigate": sum(r["decision"] == "INVESTIGATE" for r in results)}
     (out / "results.json").write_text(json.dumps({"meta": meta, "results": results}, ensure_ascii=False, indent=2), encoding="utf-8")
+    (out / "graph.json").write_text(json.dumps(graph_export, ensure_ascii=False, indent=2), encoding="utf-8")
 
     need = [r for r in results if r["document"]["needs_reading"]]
+    shared = graph_export["queries"]["ibans_used_by_several_vendors"]
     md = [f"# Receipt review — {meta['run_at']}", "",
-          f"{meta['documents']} documents · **{meta['approve']} approve** · **{meta['investigate']} investigate** · orders: `{orders_path.name}`", "",
+          f"{meta['documents']} documents · **{meta['approve']} approve** · **{meta['investigate']} investigate** · orders: `{orders_path.name}`",
+          "",
+          f"Pipeline: LangChain `extract | knowledge-graph | rules`. Graph: {graph_export['counts']['nodes']} nodes, {graph_export['counts']['edges']} edges "
+          f"({graph_export['counts']['vendors']} vendors, {graph_export['counts']['documents']} documents, {graph_export['counts']['ibans']} IBANs, {graph_export['counts']['purchase_orders']} orders). "
+          f"Shared accounts found by the graph: {len(shared)}. Full graph: `graph.json`.",
+          "",
           "| File | Decision | Vendor | Gross € | Why |", "|---|---|---|---:|---|"]
     order = {"HIGH": 0, "NORMAL": 1, "": 2}
     for r in sorted(results, key=lambda r: (order[r["priority"]], r["file"])):

@@ -6,11 +6,11 @@ description: Reviews a folder of supplier receipts (PDFs and photos) for Quellbe
 # Quellberg receipt review
 
 Decide for every receipt in a folder: **APPROVE** (pay it) or **INVESTIGATE** (a person must look), and say why.
-Reading is done by you and the scripts; the decision is made by fixed rules in `scripts/rules.py`, so it is reproducible and every finding is traceable.
+Reading is done by you and the scripts. A LangChain pipeline extracts the fields, builds a knowledge graph (vendor, document, IBAN, purchase order), and the decision is made by fixed rules in `scripts/rules.py`. The shared-IBAN finding is a query on that graph. Every verdict is reproducible and traceable.
 
 ## Run
 
-1. Install once: `pip install -r requirements.txt` (only `pdfplumber`). Optional, for photos and scans without you: Tesseract OCR with German (`apt install tesseract-ocr tesseract-ocr-deu`, or `brew install tesseract tesseract-lang`).
+1. Install once: `pip install -r requirements.txt` (pdfplumber, langchain-core, networkx). Optional, for photos and scans without you: Tesseract OCR with German (`apt install tesseract-ocr tesseract-ocr-deu`, or `brew install tesseract tesseract-lang`).
 2. Run the review on the folder (it finds `bestellungen.csv` in that folder, else uses `assets/bestellungen.csv`):
    ```
    python scripts/review.py <folder> --out <folder>/results

@@ -7,11 +7,11 @@ A Claude Skill that decides for every receipt in a folder: **APPROVE** (pay) or 
 **Live demo — no installation, no terminal:** open https://invoice.138.2.179.154.sslip.io/ in any browser and drop the receipts from `data/` (PDFs and the photo) onto the queue; it reads, checks and decides each one on the spot. · **Code:** https://github.com/Shyam-Gupta-Chiliveri/invoice-review-agent
 
 ```
-skill/     the skill: SKILL.md, scripts/ (extract.py, rules.py, review.py), assets/ (bestellungen.csv, extraction schema)
+skill/     the skill: SKILL.md, scripts/ (extract.py, pipeline.py, graph.py, rules.py, review.py), assets/ (bestellungen.csv, extraction schema)
 data/      the 16 receipts + bestellungen.csv
 results/   the skill's run on data/: results.csv, report.md, results.json, extracted/ (Claude's reading of the photo b08)
 eval/      quality measurement: hand labels, 13 unseen receipts with planted problems, evaluate.py
-index.html browser version of the same checks (+ OCR, AI assistant); Dockerfile, docker-compose.yml, deploy/ to host it
+index.html browser version of the same checks (+ OCR, AI assistant, knowledge graph, deeper map); Dockerfile, docker-compose.yml, deploy/ to host it
 ```
 
 ## How to run
@@ -23,13 +23,13 @@ index.html browser version of the same checks (+ OCR, AI assistant); Dockerfile,
 pip install -r skill/requirements.txt
 python skill/scripts/review.py data --out results          # any folder works: review.py <folder> [--orders file.csv]
 ```
-Output: `results.csv` (one line per receipt), `report.md` (investigate first, with reasons), `results.json` (all fields and findings).
+Output: `results.csv` (one line per receipt), `report.md` (investigate first, with reasons), `results.json` (all fields and findings), `graph.json` (vendors, documents, IBANs, orders, and which account is shared).
 
-**Browser:** the live demo (Docker + nginx on an Oracle Cloud Always Free VM), or locally `docker compose up -d --build` → http://localhost:8090. Same rules in JavaScript, plus photo OCR (Tesseract.js, bundled), highlighted PDF fields, IBAN-ring view, vendor email drafts and an EN/DE AI assistant that answers from retrieved facts about the batch.
+**Browser:** the live demo is a small Python server on an Oracle Cloud Always Free VM. It opens with no login. Locally: `docker compose up -d --build` → http://localhost:8090. Same rules in JavaScript, plus photo OCR (Tesseract.js, bundled), highlighted PDF fields, IBAN-ring view, vendor email drafts and an EN/DE AI assistant that answers from retrieved facts about the batch. **Knowledge graph** draws how an invoice connects to an order, a vendor and an account (a shared account turns red). **Deeper map** draws how a file becomes a verdict: the fields, the checks, then the rules — Approve, Hold or Critical. The same two maps are in [Neo4j Bloom](https://console.neo4j.io/projects/da1d0005-8278-4e8b-a661-2d5c68c3e006/studio/bloom).
 
 ## How it decides
 
-**Read:** fields and line items from the PDF text layer (pdfplumber); photos and scans by OCR (Tesseract).
+**Read:** fields and line items from the PDF text layer (pdfplumber); photos and scans by OCR (Tesseract). A LangChain pipeline runs the three steps: extract, build a knowledge graph of vendors, documents, IBANs and purchase orders, then apply the rules. The shared-IBAN check is a query on that graph (`results/graph.json`).
 
 **OCR safeguard:** an OCR reading is accepted only if its numbers add up (lines = net, net × rate = VAT, net + VAT = gross); otherwise Claude reads it, so a misread digit is never approved or blamed on the vendor.
 
@@ -52,7 +52,7 @@ Output: `results.csv` (one line per receipt), `report.md` (investigate first, wi
 - **No LLM in the decision.** Payments need reproducible, auditable verdicts; the model only reads.
 - **No model reading of text PDFs.** The text layer is exact, fast and free; OCR and Claude are used only where there is no text.
 - **No vendor master, payment history or ERP link.** Not in the test data. With a vendor master, "shared IBAN" becomes "IBAN differs from the master".
-- **No approval workflow or database.** The skill decides; people act on `report.md`.
+- **No approval workflow.** The skill decides and writes files; people act on `report.md`. Neo4j Bloom shows the two maps. It does not release a payment.
 - **Two judgment calls, each one line in `rules.py`:** a shared IBAN is do-not-pay; a receipt without an order is always investigated (an amount limit can be added).
 
 ## Enterprise deployment

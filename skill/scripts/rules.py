@@ -205,7 +205,10 @@ def check(doc: dict, others: list[dict], orders: dict) -> list[dict]:
         else:
             add("block", "IBAN_INVALID", "IBAN is not a valid account",
                 f"{doc['iban']} — " + ("wrong length" if not len_ok else "mod-97 checksum fails") + ": tampered or mistyped.")
-        ring = sorted({o["vendor"] for o in others if o.get("iban") == doc["iban"] and not same_vendor(o["vendor"] or "", doc["vendor"] or "")})
+        if "graph_shared_vendors" in doc:
+            ring = list(doc["graph_shared_vendors"])
+        else:
+            ring = sorted({o["vendor"] for o in others if o.get("iban") == doc["iban"] and not same_vendor(o["vendor"] or "", doc["vendor"] or "")})
         doc["iban_shared_with"] = ring
         if ring:
             add("block", "IBAN_SHARED", "Bank account shared with other vendors",

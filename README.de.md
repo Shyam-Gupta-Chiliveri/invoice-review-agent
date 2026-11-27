@@ -7,11 +7,11 @@ Ein Claude Skill, der für jeden Beleg in einem Ordner entscheidet: **APPROVE** 
 **Live-Demo — keine Installation, kein Terminal:** https://invoice.138.2.179.154.sslip.io/ in einem beliebigen Browser öffnen und die Belege aus `data/` (PDFs und das Foto) auf die Warteschlange ziehen; jeder Beleg wird sofort gelesen, geprüft und entschieden. · **Code:** https://github.com/Shyam-Gupta-Chiliveri/invoice-review-agent
 
 ```
-skill/     der Skill: SKILL.md, scripts/ (extract.py, rules.py, review.py), assets/ (bestellungen.csv, Extraktionsschema)
+skill/     der Skill: SKILL.md, scripts/ (extract.py, pipeline.py, graph.py, rules.py, review.py), assets/ (bestellungen.csv, Extraktionsschema)
 data/      die 16 Belege + bestellungen.csv
 results/   Lauf des Skills auf data/: results.csv, report.md, results.json, extracted/ (Claudes Lesung des Fotos b08)
 eval/      Qualitätsmessung: manuelle Labels, 13 unbekannte Belege mit eingebauten Fehlern, evaluate.py
-index.html Browser-Version derselben Prüfungen (+ OCR, KI-Assistent); Dockerfile, docker-compose.yml, deploy/ fürs Hosting
+index.html Browser-Version derselben Prüfungen (+ OCR, KI-Assistent, Wissensgraph, tiefere Abbildung); Dockerfile, docker-compose.yml, deploy/ fürs Hosting
 ```
 
 ## Ausführen
@@ -23,13 +23,13 @@ index.html Browser-Version derselben Prüfungen (+ OCR, KI-Assistent); Dockerfil
 pip install -r skill/requirements.txt
 python skill/scripts/review.py data --out results          # jeder Ordner geht: review.py <ordner> [--orders datei.csv]
 ```
-Ausgabe: `results.csv` (eine Zeile pro Beleg), `report.md` (zu prüfende Belege zuerst, mit Gründen), `results.json` (alle Felder und Befunde).
+Ausgabe: `results.csv` (eine Zeile pro Beleg), `report.md` (zu prüfende Belege zuerst, mit Gründen), `results.json` (alle Felder und Befunde), `graph.json` (Lieferanten, Belege, IBANs, Bestellungen und welches Konto geteilt ist).
 
-**Browser:** die Live-Demo (Docker + nginx auf einer Oracle Cloud Always Free VM) oder lokal `docker compose up -d --build` → http://localhost:8090. Dieselben Regeln in JavaScript, dazu Foto-OCR (Tesseract.js, mitgeliefert), markierte PDF-Felder, IBAN-Ring-Ansicht, E-Mail-Entwürfe an Lieferanten und ein KI-Assistent (DE/EN), der aus gefundenen Fakten über den Stapel antwortet.
+**Browser:** die Live-Demo ist ein kleiner Python-Server auf einer Oracle Cloud Always Free VM und öffnet ohne Anmeldung. Lokal: `docker compose up -d --build` → http://localhost:8090. Dieselben Regeln in JavaScript, dazu Foto-OCR (Tesseract.js, mitgeliefert), markierte PDF-Felder, IBAN-Ring-Ansicht, E-Mail-Entwürfe an Lieferanten und ein KI-Assistent (DE/EN), der aus gefundenen Fakten über den Stapel antwortet. Der **Wissensgraph** zeigt, wie eine Rechnung mit Bestellung, Lieferant und Konto zusammenhängt (ein geteiltes Konto wird rot). Die **tiefere Abbildung** zeigt, wie aus einer Datei ein Urteil wird: Felder, Prüfungen, dann die Regeln — Approve, Hold oder Critical. Dieselben zwei Karten liegen in [Neo4j Bloom](https://console.neo4j.io/projects/da1d0005-8278-4e8b-a661-2d5c68c3e006/studio/bloom).
 
 ## Wie entschieden wird
 
-**Lesen:** Felder und Positionen aus der PDF-Textebene (pdfplumber); Fotos und Scans per OCR (Tesseract).
+**Lesen:** Felder und Positionen aus der PDF-Textebene (pdfplumber); Fotos und Scans per OCR (Tesseract). Eine LangChain-Pipeline führt die drei Schritte aus: extrahieren, einen Knowledge Graph aus Lieferanten, Belegen, IBANs und Bestellungen bauen, dann die Regeln anwenden. Die gemeinsame IBAN ist eine Abfrage auf diesem Graphen (`results/graph.json`).
 
 **OCR-Absicherung:** eine OCR-Lesung gilt nur, wenn ihre Zahlen aufgehen (Positionen = Netto, Netto × Satz = USt, Netto + USt = Brutto); sonst liest Claude den Beleg, sodass eine falsch gelesene Ziffer nie genehmigt und nie dem Lieferanten angelastet wird.
 
@@ -52,7 +52,7 @@ Ausgabe: `results.csv` (eine Zeile pro Beleg), `report.md` (zu prüfende Belege 
 - **Kein Sprachmodell in der Entscheidung.** Zahlungen brauchen reproduzierbare, prüfbare Urteile; das Modell liest nur.
 - **Kein Modell zum Lesen von Text-PDFs.** Die Textebene ist exakt, schnell und kostenlos; OCR und Claude kommen nur zum Einsatz, wo es keinen Text gibt.
 - **Keine Lieferantenstammdaten, Zahlungshistorie oder ERP-Anbindung.** Nicht in den Testdaten. Mit Stammdaten wird aus „geteilte IBAN“ die Regel „IBAN weicht vom Stammsatz ab“.
-- **Kein Freigabe-Workflow, keine Datenbank.** Der Skill entscheidet; Menschen handeln anhand von `report.md`.
+- **Kein Freigabe-Workflow.** Der Skill entscheidet und schreibt Dateien; Menschen handeln anhand von `report.md`. Neo4j Bloom zeigt die zwei Karten. Es gibt keine Zahlung frei.
 - **Zwei bewusste Entscheidungen, je eine Zeile in `rules.py`:** eine geteilte IBAN heißt „nicht zahlen“; ein Beleg ohne Bestellung wird immer geprüft (eine Betragsgrenze lässt sich ergänzen).
 
 ## Einsatz beim Unternehmenskunden

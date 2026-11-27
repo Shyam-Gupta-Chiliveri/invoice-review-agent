@@ -1,6 +1,6 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Quellberg Invoice Review</title>
+<title>IR Service</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
@@ -12,7 +12,7 @@
 //# sourceMappingURL=tesseract.min.js.map</script>
 
 <style>
-/* ─── Design tokens — DECAID Academy · professional light ─── */
+/* ─── Design tokens ─── */
 :root {
   --bg:          #f2f4f8;
   --surface:     #ffffff;
@@ -460,6 +460,64 @@ input, select { font-family: inherit; font-size: 13px; }
   padding: 5px 16px; font-weight: 600;
 }
 .vt-crit:hover { filter: brightness(1.08); }
+.vt-graph {
+  border-color: #a78bfa; color: #ddd6fe; background: rgba(139,92,246,.22); font-weight: 650;
+}
+.vt-graph.active { background: #7c3aed; color: #fff; border-color: #7c3aed; }
+.viewer-area.graph-mode { display: flex; flex-direction: column; padding: 0; overflow: hidden; }
+.kg-scroll svg .node { cursor: pointer; }
+.kg-scroll svg .node:hover rect { filter: brightness(1.15); }
+.viewer-area.graph-mode .doc-paper { display: none; }
+.kg-wrap { display: none; }
+.viewer-area.graph-mode .kg-wrap {
+  display: flex; flex-direction: column; height: 100%; min-height: 0; background: #07010c; color: #f4f4f5;
+}
+.kg-head { display: flex; justify-content: space-between; gap: 16px; align-items: flex-start; padding: 14px 18px 6px; }
+.kg-title { font-size: 15px; font-weight: 700; }
+.kg-sub { margin-top: 4px; max-width: 680px; font-size: 12px; line-height: 1.45; color: rgba(255,255,255,.62); }
+.kg-counts { display: flex; flex-wrap: wrap; gap: 6px; justify-content: flex-end; }
+.kg-count { font-size: 11px; padding: 4px 8px; border-radius: 999px; border: 1px solid rgba(255,255,255,.14); background: rgba(255,255,255,.05); white-space: nowrap; }
+.kg-legend { display: flex; flex-wrap: wrap; gap: 14px; padding: 4px 18px 8px; font-size: 11px; color: rgba(255,255,255,.72); }
+.kg-legend i { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 5px; vertical-align: -1px; }
+.kg-scroll { flex: 1; min-height: 0; overflow: auto; }
+.kg-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; padding: 0 18px 6px; font-size: 11px; color: rgba(255,255,255,.62); }
+.kg-play {
+  margin-left: auto; padding: 5px 12px; border-radius: 999px;
+  background: #7c3aed; color: #fff; font-size: 11px; font-weight: 650;
+}
+.kg-play:hover { filter: brightness(1.08); }
+.kg-neo {
+  display: inline-flex; align-items: center; margin-top: 8px; padding: 5px 12px; border-radius: 999px;
+  background: #0e7490; color: #fff; font-size: 12px; font-weight: 650; text-decoration: none;
+}
+.kg-neo:hover { filter: brightness(1.08); }
+.kg-live { min-height: 18px; padding: 2px 18px 8px; font-size: 12px; color: #e9d5ff; }
+.kg-deep-title { padding: 12px 18px 0; font-size: 13px; font-weight: 700; }
+.kg-svg { display: block; width: 100%; height: auto; touch-action: none; user-select: none; }
+.kg-svg .node { cursor: grab; }
+.kg-svg .node:active { cursor: grabbing; }
+.kg-detail { border-top: 1px solid rgba(255,255,255,.1); padding: 10px 18px 12px; font-size: 12.5px; line-height: 1.45; background: rgba(255,255,255,.03); }
+.kg-detail b { color: #fff; }
+.kg-views { display: flex; flex-wrap: wrap; gap: 6px; padding: 2px 18px 10px; }
+.kg-views button {
+  padding: 5px 12px; border-radius: 999px; font-size: 11px; font-weight: 650;
+  color: rgba(255,255,255,.74); border: 1px solid rgba(255,255,255,.16); background: transparent;
+}
+.kg-views button.on { background: #fff; color: #1a1024; border-color: #fff; }
+.kg-scroll.kg-one { display: flex; flex-direction: column; }
+.kg-scroll.kg-one .kg-stage,
+.kg-scroll.kg-one > .kg-deep-title,
+.kg-scroll.kg-one > .kg-sub { display: none; }
+.kg-scroll.kg-one .kg-stage.is-on { display: flex; flex-direction: column; flex: 1; min-height: 0; }
+.kg-scroll.kg-one.show-deep > .kg-deep-title,
+.kg-scroll.kg-one.show-deep > .kg-sub { display: block; }
+.kg-scroll.kg-one .kg-stage.is-on .kg-svg { flex: 1; width: 100%; min-height: 320px; height: 100%; }
+.kg-stage3d { display: none; flex: 1; min-height: 0; position: relative; flex-direction: column; }
+.kg-wrap.is-3d .kg-scroll { display: none; }
+.kg-wrap.is-3d .kg-stage3d { display: flex; }
+.kg-3d { flex: 1; width: 100%; min-height: 0; cursor: grab; touch-action: none; }
+.kg-3d-hint { position: absolute; left: 16px; top: 12px; font-size: 11px; color: rgba(255,255,255,.55); pointer-events: none; }
+.kg-inspect { padding: 8px 16px 12px; font-size: 12px; line-height: 1.45; color: #e9d5ff; min-height: 38px; border-top: 1px solid rgba(255,255,255,.08); }
 
 .viewer-area {
   flex: 1; overflow-y: auto; padding: 24px;
@@ -1162,8 +1220,8 @@ input, select { font-family: inherit; font-size: 13px; }
   <!-- ── Global nav ─────────────────────────────────────── -->
   <nav class="gnav">
     <div class="gnav-logo">
-      <div class="gnav-logo-mark" style="background:linear-gradient(135deg,#8b5cf6,#6d28d9);border-radius:8px;font-size:12px;letter-spacing:-0.5px">DA</div>
-      <span style="background:linear-gradient(90deg,#a78bfa,#c4b5fd);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text">DECAID</span><span style="color:var(--fg-2);font-weight:400;font-size:13px;margin-left:2px">· Quellberg AP</span>
+      <div class="gnav-logo-mark" style="background:linear-gradient(135deg,#8b5cf6,#6d28d9);border-radius:8px;font-size:12px;letter-spacing:-0.5px">IR</div>
+      <span style="background:linear-gradient(90deg,#a78bfa,#c4b5fd);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text">IR Service</span>
     </div>
     <div class="gnav-crumb">
       <span data-i18n="navCrumb1">Accounts Payable</span>
@@ -1240,11 +1298,13 @@ input, select { font-family: inherit; font-size: 13px; }
       <span class="viewer-filename" id="viewerFilename">—</span>
       <button class="vt-btn" id="prevBtn" data-i18n="prevBtn">← Prev</button>
       <button class="vt-btn" id="nextBtn" data-i18n="nextBtn">Next →</button>
+      <button class="vt-btn vt-graph" id="graphBtn" type="button" data-i18n="graphBtn">Knowledge graph</button>
       <div style="width:1px;height:20px;background:var(--border);margin:0 4px"></div>
       <button class="vt-btn" id="actionBtn">—</button>
     </div>
-    <div class="viewer-area">
+    <div class="viewer-area" id="viewerArea">
       <div class="doc-paper" id="docPaper"><!-- JS fills --></div>
+      <div class="kg-wrap" id="kgWrap"></div>
     </div>
   </main>
 
@@ -1463,7 +1523,9 @@ QB-10420;Druckpartner Süd GmbH;Werbeflyer Sommeraktion A5;20000;0.038`;
     const d = m(/(?:Datum|Rechnungsdatum|Date|Invoice Date)\s*:?\s*(\d{4}-\d{2}-\d{2}|\d{1,2}\.\d{1,2}\.\d{2,4})/i);
     if (d && d.includes('.')) { const [dd, mm, yy] = d.split('.'); f.date = `${yy.length === 2 ? '20' + yy : yy}-${mm.padStart(2, '0')}-${dd.padStart(2, '0')}`; }
     else f.date = d;
-    f.po = m(/\b(QB-\d{3,})\b/i) || m(/(?:Bestellnr\.?|Bestellnummer|PO(?: No\.?)?|Order No\.?)\s*:?\s*([A-Z0-9\-]{4,})/i);
+    f.po = m(/\b(QB-\d{3,})\b/i)
+      || m(/(?:Bestellnr\.?|Bestellnummer|Bestellung|Auftragsnr\.?|Auftragsnummer|PO(?: No\.?)?|Order No\.?|Order Number|Purchase Order)\s*:?\s*([A-Z0-9\-]{4,})/i)
+      || m(/(?:PO|P\.?O\.?|Order|Bestell(?:ung|nummer|nr\.?)|Purchase Order)\s*(?:No\.?|Number|#)?\s*:?\s*([A-Z0-9][A-Z0-9\-\/]{2,})/i);
     if (f.po) f.po = f.po.toUpperCase();
     f.taxId = m(/(?:Steu[a-z]{1,7}\.?|USt-?IdNr\.?|VAT-?ID|VAT Reg\.? No\.?)\s*:?\s*([A-Z]{2}[\s\d]{6,16}\d|\d{2,3}\/\d{3}\/\d{4,5})/i);
     if (f.taxId) f.taxId = f.taxId.replace(/\s+/g, ' ');
@@ -1568,7 +1630,7 @@ QB-10420;Druckpartner Süd GmbH;Werbeflyer Sommeraktion A5;20000;0.038`;
     if (isInv && f.net != null) {
       if (f.reverseCharge) {
         add(f.vat ? 'err' : 'ok', 'vat', 'VAT calculation', f.vat ? `Reverse charge stated but VAT €${eur(f.vat)} charged` :
-          `Reverse charge (§13b UStG) — 0 % VAT, Quellberg self-assesses 19 % = €${eur(round2(f.net * 0.19))} ✓`, 'validation');
+          `Reverse charge (§13b UStG) — 0 % VAT, the buyer self-assesses 19 % = €${eur(round2(f.net * 0.19))} ✓`, 'validation');
       } else if (f.vat != null && f.vatRate != null) {
         const exp = round2(f.net * f.vatRate / 100);
         const diff = round2(f.vat - exp);
@@ -1587,9 +1649,9 @@ QB-10420;Druckpartner Süd GmbH;Werbeflyer Sommeraktion A5;20000;0.038`;
     const po = f.po ? PO[f.po] : null;
     f.poMatch = null;
     if (!f.po) {
-      add('warn', 'po', 'PO reference', `No Quellberg order number on the document — no approved purchase order for ${f.vendor || 'this vendor'} in bestellungen.csv. Needs budget-owner approval.`, 'validation');
+      add('warn', 'po', 'PO reference', `No order number on the document — no approved purchase order for ${f.vendor || 'this vendor'} in the order file. Needs budget-owner approval.`, 'validation');
     } else if (!po) {
-      add('err', 'po', 'PO reference', `${f.po} does not exist in bestellungen.csv`, 'validation');
+      add('err', 'po', 'PO reference', `${f.po} is not in the order file`, 'validation');
     } else {
       const vt = tokens(po.vendor), it = tokens(f.vendor);
       const vendorOk = vt.some(t => it.includes(t));
@@ -1685,7 +1747,7 @@ QB-10420;Druckpartner Süd GmbH;Werbeflyer Sommeraktion A5;20000;0.038`;
 const fmt = n => n.toLocaleString('de-DE', {minimumFractionDigits:2, maximumFractionDigits:2});
 const sc  = s => s === 'approve' ? 'ok' : s === 'critical' ? 'crit' : s === 'processing' ? 'processing' : 'warn';
 const slabel = s => s === 'approve' ? 'Approve' : s === 'critical' ? 'Critical' : s === 'processing' ? '⟳ Reading…' : 'Hold';
-let currentId = null, currentFilter = 'all', currentLang = 'EN';
+let currentId = null, currentFilter = 'all', currentLang = 'EN', graphOpen = false, graphFocus = null;
 
 /* ── Full-app translations ──────────────────────────────── */
 const TRANS = {
@@ -1695,6 +1757,7 @@ const TRANS = {
     browse:'Browse', searchPlaceholder:'Search invoices…',
     filterAll:'All', filterApprove:'✓ Approve', filterHold:'! Hold', filterCritical:'✗ Critical',
     prevBtn:'← Prev', nextBtn:'Next →',
+    graphBtn:'Knowledge graph', graphDoc:'Document',
     tabFields:'Extracted Fields', tabChecks:'Validation', tabIban:'IBAN Ring', tabAudit:'Audit Trail', tabVerdict:'Verdict', tabEmail:'Email',
     copyAll:'Copy All', speak:'Speak', stop:'Stop',
     tonight:'Tonight:', ibanRisk:'IBAN risk:', released:'Released:', noLlm:'No LLM in verdict',
@@ -1723,6 +1786,7 @@ const TRANS = {
     browse:'Durchsuchen', searchPlaceholder:'Rechnungen suchen…',
     filterAll:'Alle', filterApprove:'✓ Genehmigen', filterHold:'! Halten', filterCritical:'✗ Kritisch',
     prevBtn:'← Zurück', nextBtn:'Weiter →',
+    graphBtn:'Wissensgraph', graphDoc:'Beleg',
     tabFields:'Extrahierte Felder', tabChecks:'Prüfung', tabIban:'IBAN Ring', tabAudit:'Prüfprotokoll', tabVerdict:'Urteil', tabEmail:'E-Mail',
     copyAll:'Alles kopieren', speak:'Vorlesen', stop:'Stopp',
     tonight:'Heute Nacht:', ibanRisk:'IBAN-Risiko:', released:'Freigegeben:', noLlm:'Kein KI-Urteil',
@@ -2315,7 +2379,8 @@ document.querySelectorAll('.ext-tab').forEach(tab => {
 function selectInvoice(id) {
   currentId = id;
   const inv = invoices.find(i => i.id === id) || null;
-  buildDocPaper(inv);
+  if (graphOpen) { graphFocus = inv ? 'doc:' + inv.id : null; renderKnowledgeGraph(); }
+  else buildDocPaper(inv);
   buildExtraction(inv, 'fields');
   document.querySelectorAll('.doc-item').forEach(el =>
     el.classList.toggle('active', +el.dataset.id === id));
@@ -2342,6 +2407,737 @@ document.getElementById('prevBtn').addEventListener('click', () => {
 document.getElementById('nextBtn').addEventListener('click', () => {
   const idx = invoices.findIndex(i => i.id === currentId);
   if (idx < invoices.length-1) selectInvoice(invoices[idx+1].id);
+});
+
+/* ── Knowledge graph: drag a node, deeper map underneath ── */
+const graphXY = new Map();
+let graphDragMoved = false;
+let graphPlayTimer = null;
+function stopGraphPlay() {
+  if (graphPlayTimer) { clearInterval(graphPlayTimer); graphPlayTimer = null; }
+}
+
+function kgEsc(s) { return String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])); }
+
+function kgNode(id, x, y, w, h, fill, title, sub) {
+  const saved = graphXY.get(id);
+  if (saved) { x = saved.x; y = saved.y; }
+  return `<g class="node" data-nid="${kgEsc(id)}" data-label="${kgEsc(title)}" data-x="${x}" data-y="${y}" data-w="${w}" data-h="${h}">
+    <rect width="${w}" height="${h}" rx="7" fill="${fill}"></rect>
+    <text x="8" y="13" fill="#fff" font-size="10.5" font-weight="650" font-family="IBM Plex Sans, system-ui, sans-serif">${kgEsc(title)}</text>
+    <text x="8" y="25" fill="rgba(255,255,255,.78)" font-size="9" font-family="IBM Plex Sans, system-ui, sans-serif">${kgEsc(sub)}</text>
+  </g>`;
+}
+function kgEdge(from, to, color, label, width) {
+  return `<path class="kg-edge" data-from="${kgEsc(from)}" data-to="${kgEsc(to)}" data-label="${kgEsc(label)}" fill="none" stroke="${color}" stroke-width="${width || 1.4}"></path>`;
+}
+function kgStage(stage, w, h, inner) {
+  const play = stage === 'method' || stage === 'batch';
+  const label = currentLang === 'DE' ? 'Ablauf abspielen' : 'Play the workflow';
+  return `<div class="kg-stage" data-stage="${stage}">
+    <div class="kg-tools"><span>${currentLang === 'DE' ? 'Knoten ziehen, die Linien folgen.' : 'Drag a node. The lines stay attached.'}</span>
+      ${play ? `<button type="button" class="kg-play">${label}</button>` : ''}</div>
+    <svg class="kg-svg" data-stage="${stage}" viewBox="0 0 ${w} ${h}"><g class="kg-spin">${inner}</g></svg>
+    <div class="kg-live"></div>
+  </div>`;
+}
+function deepMapHtml(DE) {
+  const t = (en, de) => DE ? de : en;
+  const N = (id, x, y, fill, title, sub) => kgNode('d:' + id, x, y, 156, 32, fill, title, sub);
+  const E = (a, b, label, color) => kgEdge('d:' + a, 'd:' + b, color || '#a78bfa', label, 1.3);
+  const nodes = [
+    N('pdf', 16, 36, '#1e3a8a', 'PDF', t('text layer', 'Textebene')),
+    N('photo', 16, 78, '#1e3a8a', t('Photo', 'Foto'), 'OCR'),
+    N('fields', 16, 132, '#312e81', t('Fields', 'Felder'), t('vendor, order, IBAN, sums', 'Lieferant, Bestellung, IBAN')),
+    N('vendor', 230, 28, '#5b21b6', t('Vendor', 'Lieferant'), t('name on the document', 'Name auf dem Beleg')),
+    N('order', 230, 70, '#854d0e', t('Order', 'Bestellung'), t('number on the document', 'Nummer auf dem Beleg')),
+    N('doc', 230, 112, '#1d4ed8', t('Document', 'Beleg'), t('the file itself', 'die Datei selbst')),
+    N('iban', 230, 154, '#0e7490', 'IBAN', t('account to pay', 'Konto für die Zahlung')),
+    N('vm', 470, 24, '#6d28d9', t('Vendor match', 'Lieferant gleich?'), t('invoice vs order file', 'Beleg gegen Bestellliste')),
+    N('qp', 470, 64, '#854d0e', t('Qty and price', 'Menge und Preis'), t('against the order', 'gegen die Bestellung')),
+    N('math', 470, 104, '#1d4ed8', t('Arithmetic', 'Rechnung'), t('lines, VAT, gross', 'Positionen, Steuer, Brutto')),
+    N('sum', 470, 144, '#0e7490', t('IBAN checksum', 'IBAN-Prüfsumme'), t('one wrong digit fails', 'eine falsche Ziffer fällt auf')),
+    N('share', 470, 184, '#e11d48', t('Shared account', 'Geteiltes Konto'), t('two vendors, one IBAN', 'zwei Lieferanten, eine IBAN')),
+    N('dup', 470, 224, '#b45309', t('Duplicate', 'Duplikat'), t('same invoice twice', 'dieselbe Rechnung zweimal')),
+    N('hub', 710, 108, '#3f3f46', t('Rules', 'Regeln'), t('no model decides', 'kein Modell entscheidet')),
+    N('ok', 710, 168, '#15803d', t('Approve', 'Genehmigen'), t('every check passed', 'alle Prüfungen bestanden')),
+    N('hold', 710, 208, '#b45309', t('Hold', 'Halten'), t('something to clarify', 'etwas zu klären')),
+    N('crit', 710, 248, '#b91c1c', t('Critical', 'Kritisch'), t('do not pay', 'nicht zahlen')),
+  ].join('');
+  const feeds = t('becomes', 'wird zu');
+  const checks = t('is checked as', 'wird geprüft als');
+  const decides = t('decides', 'entscheidet');
+  const edges = [
+    E('pdf', 'fields', feeds, '#93c5fd'), E('photo', 'fields', feeds, '#93c5fd'),
+    E('fields', 'vendor', t('vendor name', 'Lieferantenname'), '#c4b5fd'),
+    E('fields', 'order', t('order number', 'Bestellnummer'), '#fbbf24'),
+    E('fields', 'doc', t('the file', 'die Datei'), '#93c5fd'),
+    E('fields', 'iban', t('the account', 'das Konto'), '#67e8f9'),
+    E('vendor', 'vm', checks, '#c4b5fd'), E('order', 'qp', checks, '#fbbf24'),
+    E('doc', 'math', checks, '#93c5fd'), E('doc', 'dup', checks, '#fdba74'),
+    E('iban', 'sum', checks, '#67e8f9'), E('iban', 'share', checks, '#fb7185'),
+    E('vm', 'hub', decides), E('qp', 'hub', decides), E('math', 'hub', decides),
+    E('sum', 'hub', decides), E('share', 'hub', decides), E('dup', 'hub', decides),
+    E('hub', 'ok', t('nothing to stop payment', 'nichts spricht gegen die Zahlung'), '#86efac'),
+    E('hub', 'hold', t('a warning', 'eine Warnung'), '#fdba74'),
+    E('hub', 'crit', t('a blocking finding', 'ein Sperrbefund'), '#fca5a5'),
+  ].join('');
+  return `<div class="kg-deep-title">${t('Deeper map — how a file becomes a verdict', 'Tiefere Abbildung — wie aus einer Datei ein Urteil wird')}</div>
+    <div class="kg-sub" style="padding:2px 18px 4px">${t('Drag these too. A PDF and a photo take the same path: fields, then links, then the rules.', 'Auch diese Knoten lassen sich ziehen. PDF und Foto laufen denselben Weg: Felder, dann Verbindungen, dann die Regeln.')}</div>
+    ${kgStage('deep', 900, 300, nodes + edges)}`;
+}
+
+function workflowSteps(stage, svg, DE) {
+  const t = (en, de) => DE ? de : en;
+  const pair = (a, b) => [[a, b]];
+  if (stage === 'method') {
+    return [
+      { nodes: ['m:doc'], text: t('Step 1. Start at the invoice. A PDF and a photo are read the same way.', 'Schritt 1. Anfang ist der Beleg. Ein PDF und ein Foto werden gleich gelesen.') },
+      { nodes: ['m:doc', 'm:vendor'], edges: pair('m:doc', 'm:vendor'), text: t('Step 2. It goes to the vendor printed on it. That link is “issued by”.', 'Schritt 2. Er geht zum Lieferanten auf dem Papier. Die Verbindung heißt „ausgestellt von“.') },
+      { nodes: ['m:doc', 'm:order'], edges: pair('m:doc', 'm:order'), text: t('Step 3. It goes to the order number printed on it. That link is “cites”.', 'Schritt 3. Er geht zur Bestellnummer auf dem Papier. Die Verbindung heißt „nennt“.') },
+      { nodes: ['m:order', 'm:vendor'], edges: pair('m:order', 'm:vendor'), text: t('Step 4. The order goes to its vendor. That link is “ordered from”.', 'Schritt 4. Die Bestellung geht zu ihrem Lieferanten. Die Verbindung heißt „bestellt bei“.') },
+      { nodes: ['m:doc', 'm:iban'], edges: pair('m:doc', 'm:iban'), text: t('Step 5. The invoice goes to the account it asks to pay. That link is “pays to”.', 'Schritt 5. Die Rechnung geht zum Konto, auf das gezahlt werden soll. Die Verbindung heißt „zahlt an“.') },
+      { nodes: ['m:doc2', 'm:vendor2', 'm:iban'], edges: pair('m:doc2', 'm:iban'), text: t('Step 6. A second invoice, from a different vendor, pays the same account. That is why the account turns red.', 'Schritt 6. Ein zweiter Beleg eines anderen Lieferanten zahlt auf dasselbe Konto. Deshalb wird das Konto rot.') },
+    ];
+  }
+  if (stage !== 'batch') return [];
+  const nodes = [...svg.querySelectorAll('.node')];
+  const edges = [...svg.querySelectorAll('.kg-edge')];
+  const byLabel = label => edges.filter(e => e.dataset.label === label);
+  const docs = nodes.filter(n => n.dataset.nid.startsWith('doc:')).map(n => n.dataset.nid);
+  const issued = DE ? 'ausgestellt von' : 'issued by';
+  const cites = DE ? 'nennt' : 'cites';
+  const ordered = DE ? 'bestellt bei' : 'ordered from';
+  const pays = DE ? 'zahlt an' : 'pays to';
+  const pack = (label, text) => {
+    const es = byLabel(label);
+    if (!es.length) return null;
+    return { nodes: [...new Set(es.flatMap(e => [e.dataset.from, e.dataset.to]))], edges: es.map(e => [e.dataset.from, e.dataset.to]), text };
+  };
+  const raw = [
+    docs.length ? { nodes: docs, text: t(`Step. Start with the document${docs.length > 1 ? 's' : ''} you dropped.`, `Schritt. Anfang sind die abgelegten Belege.`) } : null,
+    pack(issued, t('Step. Each document goes to the vendor who issued it.', 'Schritt. Jeder Beleg geht zum Lieferanten, der ihn ausgestellt hat.')),
+    pack(cites, t('Step. Each document goes to the order number it cites.', 'Schritt. Jeder Beleg geht zur Bestellnummer, die er nennt.')),
+    pack(ordered, t('Step. Each order goes to the vendor it was placed with.', 'Schritt. Jede Bestellung geht zum Lieferanten, bei dem sie liegt.')),
+    pack(pays, t('Step. Each document goes to the account it asks to pay. A red account is shared by more than one vendor.', 'Schritt. Jeder Beleg geht zum Konto, auf das gezahlt werden soll. Ein rotes Konto teilen mehrere Lieferanten.')),
+  ].filter(Boolean);
+  return raw.map((s, i) => ({ ...s, text: s.text.replace('Step.', `Step ${i + 1}.`).replace('Schritt.', `Schritt ${i + 1}.`) }));
+}
+
+function bindGraphInteraction(root) {
+  const pt = (svg, ev) => {
+    const ctm = svg.getScreenCTM();
+    if (!ctm) return { x: 0, y: 0 };
+    const p = svg.createSVGPoint();
+    p.x = ev.clientX; p.y = ev.clientY;
+    const q = p.matrixTransform(ctm.inverse());
+    return { x: q.x, y: q.y };
+  };
+  root.querySelectorAll('.kg-stage').forEach(stage => {
+    const svg = stage.querySelector('.kg-svg');
+    const live = stage.querySelector('.kg-live');
+    const nodes = () => [...svg.querySelectorAll('.node')];
+    const edges = () => [...svg.querySelectorAll('.kg-edge')];
+    const place = n => n.setAttribute('transform', `translate(${n.dataset.x} ${n.dataset.y})`);
+    const draw = () => {
+      const by = Object.fromEntries(nodes().map(n => [n.dataset.nid, n]));
+      for (const e of edges()) {
+        const a = by[e.dataset.from], b = by[e.dataset.to];
+        if (!a || !b) continue;
+        const ax = +a.dataset.x, ay = +a.dataset.y, aw = +a.dataset.w, ah = +a.dataset.h;
+        const bx = +b.dataset.x, byy = +b.dataset.y, bw = +b.dataset.w, bh = +b.dataset.h;
+        const y1 = ay + ah / 2, y2 = byy + bh / 2;
+        const back = bx + bw / 2 < ax + aw / 2;
+        const x1 = back ? ax : ax + aw, x2 = back ? bx + bw : bx;
+        const c = Math.max(24, Math.abs(x2 - x1) / 2);
+        e.setAttribute('d', back
+          ? `M ${x1} ${y1} C ${x1 - c} ${y1}, ${x2 + c} ${y2}, ${x2} ${y2}`
+          : `M ${x1} ${y1} C ${x1 + c} ${y1}, ${x2 - c} ${y2}, ${x2} ${y2}`);
+      }
+    };
+    const show = n => {
+      const id = n.dataset.nid, name = n.dataset.label;
+      const lines = edges().filter(e => e.dataset.from === id || e.dataset.to === id).map(e => {
+        const otherId = e.dataset.from === id ? e.dataset.to : e.dataset.from;
+        const other = nodes().find(x => x.dataset.nid === otherId);
+        const otherName = other ? other.dataset.label : otherId;
+        return e.dataset.from === id ? `${name} — ${e.dataset.label} — ${otherName}` : `${otherName} — ${e.dataset.label} — ${name}`;
+      });
+      live.textContent = lines.join('   ·   ') || name;
+    };
+    nodes().forEach(place); draw();
+    const clearSpot = () => {
+      nodes().forEach(n => { n.style.opacity = ''; });
+      edges().forEach(e => { e.style.opacity = ''; if (e.dataset.baseWidth) e.setAttribute('stroke-width', e.dataset.baseWidth); });
+    };
+    const spot = step => {
+      const on = new Set(step.nodes || []);
+      const pairs = new Set((step.edges || []).map(p => p[0] + '>' + p[1]));
+      nodes().forEach(n => { n.style.opacity = on.has(n.dataset.nid) ? '1' : '0.18'; });
+      edges().forEach(e => {
+        if (!e.dataset.baseWidth) e.dataset.baseWidth = e.getAttribute('stroke-width') || '1.4';
+        const hit = pairs.has(e.dataset.from + '>' + e.dataset.to) || pairs.has(e.dataset.to + '>' + e.dataset.from);
+        e.style.opacity = hit ? '1' : '0.07';
+        e.setAttribute('stroke-width', hit ? '2.8' : e.dataset.baseWidth);
+      });
+      live.textContent = step.text;
+    };
+    const playBtn = stage.querySelector('.kg-play');
+    const playLabel = playBtn ? playBtn.textContent : '';
+    if (playBtn) playBtn.addEventListener('click', () => {
+      if (graphPlayTimer) {
+        stopGraphPlay(); clearSpot();
+        playBtn.textContent = playLabel;
+        live.textContent = '';
+        return;
+      }
+      const steps = workflowSteps(svg.dataset.stage, svg, currentLang === 'DE');
+      if (!steps.length) return;
+      let i = 0;
+      spot(steps[0]);
+      playBtn.textContent = currentLang === 'DE' ? 'Stopp' : 'Stop';
+      stage.scrollIntoView({ block: 'nearest' });
+      graphPlayTimer = setInterval(() => {
+        i += 1;
+        if (i >= steps.length) {
+          stopGraphPlay(); clearSpot();
+          playBtn.textContent = playLabel;
+          live.textContent = currentLang === 'DE'
+            ? 'Das ist der ganze Weg. Ziehen Sie einen Knoten, um eine einzelne Verbindung anzusehen.'
+            : 'That is the whole path. Drag a node to look at one link on its own.';
+          return;
+        }
+        spot(steps[i]);
+      }, 1700);
+    });
+    svg.addEventListener('pointerdown', e => {
+      const node = e.target.closest('.node');
+      if (!node) return;
+      if (graphPlayTimer) { stopGraphPlay(); clearSpot(); if (playBtn) playBtn.textContent = playLabel; }
+      const start = pt(svg, e);
+      svg.setPointerCapture(e.pointerId);
+      const ox = +node.dataset.x, oy = +node.dataset.y;
+      const move = ev => {
+        const p = pt(svg, ev);
+        const dx = p.x - start.x, dy = p.y - start.y;
+        if (Math.hypot(dx, dy) > 4) graphDragMoved = true;
+        node.dataset.x = Math.round(ox + dx);
+        node.dataset.y = Math.round(oy + dy);
+        graphXY.set(node.dataset.nid, { x: +node.dataset.x, y: +node.dataset.y });
+        place(node); draw(); show(node);
+      };
+      const up = () => { svg.removeEventListener('pointermove', move); svg.removeEventListener('pointerup', up); };
+      svg.addEventListener('pointermove', move);
+      svg.addEventListener('pointerup', up);
+    });
+  });
+}
+
+function kgRound(ctx, x, y, w, h, r) {
+  ctx.beginPath();
+  ctx.moveTo(x + r, y);
+  ctx.arcTo(x + w, y, x + w, y + h, r);
+  ctx.arcTo(x + w, y + h, x, y + h, r);
+  ctx.arcTo(x, y + h, x, y, r);
+  ctx.arcTo(x, y, x + w, y, r);
+  ctx.closePath();
+}
+function mountGraphStudio(wrap, DE) {
+  if (wrap._kg3dStop) { wrap._kg3dStop(); wrap._kg3dStop = null; }
+  const scroll = wrap.querySelector('.kg-scroll');
+  if (!scroll) return;
+  const t = (en, de) => DE ? de : en;
+  const stages = [...scroll.querySelectorAll('.kg-stage')];
+  const names = {
+    method: t('Knowledge graph', 'Wissensgraph'),
+    deep: t('Deeper map', 'Tiefere Abbildung'),
+    batch: t('This batch', 'Dieser Stapel'),
+  };
+  const bar = document.createElement('div');
+  bar.className = 'kg-views';
+  bar.innerHTML = stages.map((s, i) => `<button type="button" data-view="${s.dataset.stage}" class="${i === 0 ? 'on' : ''}">${names[s.dataset.stage] || s.dataset.stage}</button>`).join('')
+    + '<button type="button" data-view="3d">3D</button>';
+  scroll.before(bar);
+  const holder = document.createElement('div');
+  holder.className = 'kg-stage3d';
+  holder.innerHTML = `<canvas class="kg-3d"></canvas><div class="kg-3d-hint">${t('Drag to look around. Scroll to zoom. Click a node to read its links.', 'Ziehen zum Umschauen. Scrollen zum Zoomen. Ein Klick zeigt die Verbindungen.')}</div><div class="kg-inspect"></div>`;
+  scroll.after(holder);
+  scroll.classList.add('kg-one');
+  stages.forEach((s, i) => s.classList.toggle('is-on', i === 0));
+
+  const scenes = stages.map(stage => {
+    const svg = stage.querySelector('.kg-svg');
+    const vb = svg.viewBox.baseVal;
+    return {
+      stage: stage.dataset.stage,
+      w: vb.width || 800,
+      h: vb.height || 240,
+      nodes: [...svg.querySelectorAll('.node')].map(n => ({
+        id: n.dataset.nid,
+        label: n.dataset.label || '',
+        sub: (n.querySelectorAll('text')[1] || {}).textContent || '',
+        fill: (n.querySelector('rect') || {}).getAttribute ? n.querySelector('rect').getAttribute('fill') : '#888',
+        x: +n.dataset.x, y: +n.dataset.y, w: +n.dataset.w || 140, h: +n.dataset.h || 32,
+      })),
+      edges: [...svg.querySelectorAll('.kg-edge')].map(e => ({
+        from: e.dataset.from, to: e.dataset.to, label: e.dataset.label || '', color: e.getAttribute('stroke') || '#c4b5fd',
+      })),
+    };
+  });
+  const world = [];
+  const links = [];
+  scenes.forEach((sc, si) => {
+    const side = scenes.length < 2 ? 0 : (si === 0 ? -420 : 460);
+    const z = scenes.length < 2 ? 0 : (si === 0 ? 70 : -90);
+    const plane = names[sc.stage] || sc.stage;
+    const buckets = new Map();
+    for (const n of sc.nodes) {
+      const col = Math.round(n.x / 90);
+      if (!buckets.has(col)) buckets.set(col, []);
+      buckets.get(col).push(n);
+    }
+    const cols = [...buckets.keys()].sort((a, b) => a - b);
+    cols.forEach((col, ci) => {
+      const list = buckets.get(col).sort((a, b) => a.y - b.y);
+      const x = (ci - (cols.length - 1) / 2) * 176 + side;
+      list.forEach((n, i) => {
+        const y = ((list.length - 1) / 2 - i) * 96;
+        world.push({ ...n, plane, px: x, py: y, pz: z });
+      });
+    });
+    for (const e of sc.edges) links.push(e);
+  });
+  const byId = Object.fromEntries(world.map(n => [n.id, n]));
+  const canvas = holder.querySelector('canvas');
+  const inspect = holder.querySelector('.kg-inspect');
+  const ctx = canvas.getContext('2d');
+  let yaw = 0.18, pitch = 0.16, dist = 1120, running = false, raf = 0, hover = null, picked = null;
+
+  function resize() {
+    const r = holder.getBoundingClientRect();
+    const dpr = Math.min(2, devicePixelRatio || 1);
+    canvas.width = Math.max(2, r.width) * dpr;
+    canvas.height = Math.max(2, r.height) * dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    return r;
+  }
+  function project(p) {
+    const cyaw = Math.cos(yaw), syaw = Math.sin(yaw), cp = Math.cos(pitch), sp = Math.sin(pitch);
+    const x1 = p.px * cyaw - p.pz * syaw;
+    const z1 = p.px * syaw + p.pz * cyaw;
+    const y2 = p.py * cp - z1 * sp;
+    const z2 = p.py * sp + z1 * cp + dist;
+    const f = 760 / Math.max(40, z2);
+    const r = canvas.getBoundingClientRect();
+    return { x: r.width / 2 + x1 * f, y: r.height / 2 - y2 * f, z: z2, s: Math.max(0.55, Math.min(1.15, f / 1.25)) };
+  }
+  function clipText(s, n) { s = String(s || ''); return s.length > n ? s.slice(0, n - 1) + '…' : s; }
+  function show(n) {
+    if (!n) {
+      inspect.textContent = scenes.length > 1
+        ? t('The knowledge graph is the front layer. The deeper map sits behind it. Drag to turn the model.', 'Der Wissensgraph ist die vordere Ebene. Die tiefere Abbildung liegt dahinter. Ziehen dreht das Modell.')
+        : t('Drag to turn the model. Click a node to read its links.', 'Ziehen dreht das Modell. Ein Klick zeigt die Verbindungen.');
+      return;
+    }
+    const lines = links.filter(e => e.from === n.id || e.to === n.id).map(e => {
+      const other = byId[e.from === n.id ? e.to : e.from];
+      const otherName = other ? other.label : '';
+      return e.from === n.id ? `${n.label} · ${e.label} · ${otherName}` : `${otherName} · ${e.label} · ${n.label}`;
+    });
+    inspect.textContent = n.label + (n.sub ? ' — ' + n.sub : '') + (lines.length ? '    ' + lines.join('    ') : '');
+  }
+  function frame() {
+    if (!running) return;
+    const r = resize();
+    const w = r.width, h = r.height;
+    ctx.clearRect(0, 0, w, h);
+    const g = ctx.createRadialGradient(w * 0.5, h * 0.35, 20, w * 0.5, h * 0.5, Math.max(w, h) * 0.72);
+    g.addColorStop(0, '#1a1228');
+    g.addColorStop(1, '#07010c');
+    ctx.fillStyle = g;
+    ctx.fillRect(0, 0, w, h);
+    ctx.strokeStyle = 'rgba(255,255,255,.045)';
+    ctx.lineWidth = 1;
+    for (let i = -5; i <= 5; i++) {
+      const a = project({ px: -340, py: -150, pz: i * 46 });
+      const b = project({ px: 340, py: -150, pz: i * 46 });
+      const c = project({ px: i * 56, py: -150, pz: -240 });
+      const d = project({ px: i * 56, py: -150, pz: 240 });
+      ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(c.x, c.y); ctx.lineTo(d.x, d.y); ctx.stroke();
+    }
+    const focus = picked || hover;
+    const near = new Set();
+    if (focus) {
+      near.add(focus.id);
+      links.forEach(e => { if (e.from === focus.id) near.add(e.to); if (e.to === focus.id) near.add(e.from); });
+    }
+    for (const e of links) {
+      const a = byId[e.from], b = byId[e.to];
+      if (!a || !b) continue;
+      const pa = project(a), pb = project(b);
+      const hot = !focus || (near.has(e.from) && near.has(e.to));
+      ctx.strokeStyle = hot ? e.color : 'rgba(255,255,255,.08)';
+      ctx.globalAlpha = hot ? 0.95 : 0.4;
+      ctx.lineWidth = hot ? 1.7 : 1;
+      ctx.beginPath(); ctx.moveTo(pa.x, pa.y); ctx.lineTo(pb.x, pb.y); ctx.stroke();
+      if (focus && hot && e.label) {
+        ctx.globalAlpha = 1;
+        ctx.font = '10px IBM Plex Sans, system-ui, sans-serif';
+        const lx = (pa.x + pb.x) / 2, ly = (pa.y + pb.y) / 2;
+        const tw = ctx.measureText(e.label).width + 10;
+        ctx.fillStyle = 'rgba(8,6,14,.82)';
+        kgRound(ctx, lx - tw / 2, ly - 8, tw, 16, 6); ctx.fill();
+        ctx.fillStyle = '#f5f3ff';
+        ctx.fillText(e.label, lx - tw / 2 + 5, ly + 4);
+      }
+      ctx.globalAlpha = 1;
+    }
+    const drawn = world.map(n => ({ n, p: project(n) })).sort((a, b) => b.p.z - a.p.z);
+    for (const { n, p } of drawn) {
+      const hot = !focus || near.has(n.id);
+      const cw = 118 * p.s, ch = 36 * p.s, x = p.x - cw / 2, y = p.y - ch / 2;
+      ctx.globalAlpha = hot ? 1 : 0.22;
+      ctx.fillStyle = n.fill || '#5b21b6';
+      kgRound(ctx, x, y, cw, ch, 8); ctx.fill();
+      if (n === focus) { ctx.strokeStyle = '#fff'; ctx.lineWidth = 1.6; ctx.stroke(); }
+      ctx.fillStyle = '#fff';
+      ctx.font = '600 11px IBM Plex Sans, system-ui, sans-serif';
+      ctx.fillText(clipText(n.label, 18), x + 8, y + 16);
+      ctx.fillStyle = 'rgba(255,255,255,.78)';
+      ctx.font = '10px IBM Plex Sans, system-ui, sans-serif';
+      ctx.fillText(clipText(n.sub, 24), x + 8, y + 29);
+      ctx.globalAlpha = 1;
+      n._sx = p.x; n._sy = p.y;
+    }
+    const seen = new Set();
+    for (const n of world) {
+      if (seen.has(n.plane)) continue;
+      seen.add(n.plane);
+      const group = world.filter(x => x.plane === n.plane);
+      const px = group.reduce((sum, x) => sum + x.px, 0) / group.length;
+      const p = project({ px, py: 155, pz: n.pz });
+      ctx.fillStyle = 'rgba(255,255,255,.42)';
+      ctx.font = '600 11px IBM Plex Sans, system-ui, sans-serif';
+      ctx.fillText(n.plane.toUpperCase(), p.x, p.y);
+    }
+    raf = requestAnimationFrame(frame);
+  }
+  function hit(ev) {
+    const rect = canvas.getBoundingClientRect();
+    const x = ev.clientX - rect.left, y = ev.clientY - rect.top;
+    let best = null, bd = 36;
+    for (const n of world) {
+      if (n._sx == null) continue;
+      const d = Math.hypot(n._sx - x, n._sy - y);
+      if (d < bd) { bd = d; best = n; }
+    }
+    return best;
+  }
+  canvas.addEventListener('pointerdown', ev => {
+    canvas.dataset.drag = '1';
+    canvas.dataset.mx = String(ev.clientX);
+    canvas.dataset.my = String(ev.clientY);
+    canvas.setPointerCapture(ev.pointerId);
+  });
+  canvas.addEventListener('pointermove', ev => {
+    if (canvas.dataset.drag === '1' && ev.buttons === 1) {
+      yaw += (ev.movementX || 0) * 0.008;
+      pitch = Math.max(-1.05, Math.min(1.05, pitch + (ev.movementY || 0) * 0.006));
+      return;
+    }
+    hover = hit(ev);
+    canvas.style.cursor = hover ? 'pointer' : 'grab';
+    if (!picked) show(hover);
+  });
+  canvas.addEventListener('pointerup', ev => {
+    const moved = Math.hypot(ev.clientX - +canvas.dataset.mx, ev.clientY - +canvas.dataset.my);
+    canvas.dataset.drag = '0';
+    if (moved < 5) { picked = hit(ev); show(picked); }
+  });
+  canvas.addEventListener('wheel', ev => {
+    ev.preventDefault();
+    dist = Math.max(240, Math.min(980, dist + ev.deltaY * 0.35));
+  }, { passive: false });
+  function start() { if (running) return; running = true; show(picked); frame(); }
+  function stop() { running = false; cancelAnimationFrame(raf); }
+  wrap._kg3dStop = stop;
+  bar.addEventListener('click', ev => {
+    const b = ev.target.closest('button');
+    if (!b) return;
+    bar.querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b));
+    const view = b.dataset.view;
+    const is3 = view === '3d';
+    wrap.classList.toggle('is-3d', is3);
+    scroll.classList.toggle('show-deep', view === 'deep');
+    stages.forEach(s => s.classList.toggle('is-on', s.dataset.stage === view));
+    if (is3) start(); else stop();
+  });
+}
+
+function renderKnowledgeGraph() {
+  stopGraphPlay();
+  const wrap = document.getElementById('kgWrap');
+  if (wrap._kg3dStop) { wrap._kg3dStop(); wrap._kg3dStop = null; }
+  const DE = currentLang === 'DE';
+  const docs = invoices.filter(i => i._f && !i._runSteps);
+  if (!docs.length) {
+    const issued = DE ? 'ausgestellt von' : 'issued by';
+    const cites = DE ? 'nennt' : 'cites';
+    const ordered = DE ? 'bestellt bei' : 'ordered from';
+    const pays = DE ? 'zahlt an' : 'pays to';
+    const inner = [
+      kgNode('m:order', 16, 48, 150, 32, '#854d0e', DE ? 'Beliebige Bestellung' : 'Any order', DE ? 'Nummer auf dem Beleg' : 'Number on the invoice'),
+      kgNode('m:vendor', 220, 28, 150, 32, '#5b21b6', DE ? 'Lieferant A' : 'Vendor A', DE ? 'Name auf dem Beleg' : 'Name on the document'),
+      kgNode('m:vendor2', 220, 108, 150, 32, '#5b21b6', DE ? 'Lieferant B' : 'Vendor B', DE ? 'ein anderer Name' : 'A different name'),
+      kgNode('m:doc', 420, 28, 150, 32, '#1d4ed8', DE ? 'Beliebige Rechnung' : 'Any invoice', 'PDF ' + (DE ? 'oder Foto' : 'or photo')),
+      kgNode('m:doc2', 420, 108, 150, 32, '#1e3a8a', DE ? 'Weiterer Beleg' : 'Another invoice', DE ? 'anderer Lieferant' : 'Another vendor'),
+      kgNode('m:iban', 620, 68, 150, 32, '#e11d48', DE ? 'Gleiches Konto' : 'Same account', DE ? 'geteilt · wird rot' : 'Shared · turns red'),
+      kgEdge('m:order', 'm:vendor', '#fbbf24', ordered),
+      kgEdge('m:doc', 'm:vendor', '#c4b5fd', issued),
+      kgEdge('m:doc2', 'm:vendor2', '#c4b5fd', issued),
+      kgEdge('m:doc', 'm:order', '#93c5fd', cites),
+      kgEdge('m:doc', 'm:iban', '#fb7185', pays, 1.8),
+      kgEdge('m:doc2', 'm:iban', '#fb7185', pays, 1.8),
+    ].join('');
+    wrap.innerHTML = `
+      <div class="kg-head">
+        <div>
+          <div class="kg-title">${DE ? 'So wird der Wissensgraph gebaut' : 'How the knowledge graph is built'}</div>
+          <div class="kg-sub">${DE
+            ? 'Ziehen Sie einen Knoten. Die Linien bleiben dran, damit man sieht, wer mit wem verbunden ist.'
+            : 'Drag a node. The lines stay attached, so you can see what it is connected to.'}</div>
+          <a class="kg-neo" href="https://console.neo4j.io/projects/da1d0005-8278-4e8b-a661-2d5c68c3e006/studio/bloom" target="_blank" rel="noopener">Open in Neo4j</a>
+        </div>
+      </div>
+      <div class="kg-legend">
+        <span><i style="background:#5b21b6"></i>${DE ? 'Lieferant' : 'Vendor'}</span>
+        <span><i style="background:#1d4ed8"></i>${DE ? 'Beleg' : 'Document'}</span>
+        <span><i style="background:#854d0e"></i>${DE ? 'Bestellung' : 'Purchase order'}</span>
+        <span><i style="background:#e11d48"></i>${DE ? 'geteilte IBAN' : 'Shared IBAN'}</span>
+      </div>
+      <div class="kg-scroll">
+        ${kgStage('method', 790, 180, inner)}
+        ${deepMapHtml(DE)}
+      </div>
+      <div class="kg-detail">${DE
+        ? '<b>Ausgestellt von</b> verbindet den Beleg mit dem Lieferanten auf dem Papier. <b>Nennt</b> verbindet ihn mit der Bestellnummer. <b>Bestellt bei</b> verbindet diese Nummer mit dem Lieferanten in der Bestellliste. <b>Zahlt an</b> verbindet den Beleg mit der IBAN. Zwei Lieferanten auf demselben Konto färben die IBAN rot.'
+        : '<b>Issued by</b> links the document to the vendor printed on it. <b>Cites</b> links it to the order number. <b>Ordered from</b> links that number to the vendor in the order file. <b>Pays to</b> links the document to its IBAN. Two vendors on the same account turn that IBAN red.'}</div>`;
+    bindGraphInteraction(wrap);
+    mountGraphStudio(wrap, DE);
+    document.getElementById('viewerFilename').textContent = DE ? 'Wissensgraph' : 'Knowledge graph';
+    return;
+  }
+  const pos = APEngine.getPOs();
+  const vendors = [];
+  const vendorId = name => {
+    if (!name) return null;
+    let v = vendors.find(x => APEngine.sameVendor(x.label, name));
+    if (!v) vendors.push(v = { id: 'vendor:' + vendors.length, label: name, type: 'Vendor' });
+    return v.id;
+  };
+  const docNodes = docs.map(d => {
+    const poKey = d.po ? String(d.po).toUpperCase() : '';
+    return {
+      id: 'doc:' + d.id, invId: d.id,
+      label: d.invNum && d.invNum !== '—' ? d.invNum : d.file,
+      file: d.file, type: 'Document', status: d.status, vendor: d.vendor,
+      vendorId: vendorId(d.vendor),
+      poId: poKey ? 'po:' + poKey : null, po: d.po || '',
+      ibanId: d.iban ? 'iban:' + d.iban.replace(/\s/g, '') : null,
+      iban: d.iban || '', gross: d.gross,
+    };
+  });
+  const cited = new Set(docNodes.map(d => d.poId).filter(Boolean));
+  const poNodes = [];
+  for (const p of Object.values(pos)) {
+    if (!cited.has('po:' + p.po)) continue;
+    poNodes.push({ id: 'po:' + p.po, label: p.po, type: 'PurchaseOrder', vendorId: vendorId(p.vendor), vendor: p.vendor });
+  }
+  for (const d of docNodes) {
+    if (d.poId && !poNodes.some(p => p.id === d.poId))
+      poNodes.push({ id: d.poId, label: d.po, type: 'PurchaseOrder', vendorId: null, vendor: '', unknown: true });
+  }
+  const ibans = [];
+  for (const d of docNodes) {
+    if (!d.ibanId) continue;
+    let n = ibans.find(x => x.id === d.ibanId);
+    if (!n) ibans.push(n = { id: d.ibanId, label: d.iban, type: 'IBAN', docs: [] });
+    n.docs.push(d);
+  }
+  for (const n of ibans) n.shared = new Set(n.docs.map(d => d.vendorId).filter(Boolean)).size > 1;
+  const edges = [];
+  for (const p of poNodes) if (p.vendorId) edges.push({ from: p.id, to: p.vendorId, type: 'ORDERED_FROM' });
+  for (const d of docNodes) {
+    if (d.vendorId) edges.push({ from: d.id, to: d.vendorId, type: 'ISSUED_BY' });
+    if (d.poId) edges.push({ from: d.id, to: d.poId, type: 'REFERENCES' });
+    if (d.ibanId) edges.push({ from: d.id, to: d.ibanId, type: 'PAYS_TO', shared: ibans.find(i => i.id === d.ibanId).shared });
+  }
+  const byVendor = id => vendors.findIndex(v => v.id === id);
+  poNodes.sort((a, b) => byVendor(a.vendorId) - byVendor(b.vendorId) || a.label.localeCompare(b.label));
+  docNodes.sort((a, b) => byVendor(a.vendorId) - byVendor(b.vendorId) || a.label.localeCompare(b.label));
+  ibans.sort((a, b) => (b.shared - a.shared) || b.docs.length - a.docs.length);
+
+  const cols = [
+    { key: 'po', title: DE ? 'Bestellung' : 'Purchase order', nodes: poNodes, color: '#fbbf24' },
+    { key: 'vendor', title: DE ? 'Lieferant' : 'Vendor', nodes: vendors, color: '#c4b5fd' },
+    { key: 'doc', title: DE ? 'Beleg' : 'Document', nodes: docNodes, color: '#93c5fd' },
+    { key: 'iban', title: 'IBAN', nodes: ibans, color: '#67e8f9' },
+  ];
+  const NW = 150, RH = 42, GAP = 26, TOP = 26, PAD = 8;
+  const tall = Math.max(1, ...cols.map(c => c.nodes.length));
+  const H = TOP + tall * RH + 24;
+  const W = PAD * 2 + cols.length * NW + (cols.length - 1) * GAP;
+  const at = new Map();
+  cols.forEach((col, ci) => {
+    const x = PAD + ci * (NW + GAP);
+    const y0 = TOP + (tall - col.nodes.length) * RH / 2;
+    col.nodes.forEach((n, i) => at.set(n.id, { x, y: y0 + i * RH, n, col }));
+  });
+  const lit = new Set();
+  if (graphFocus && at.has(graphFocus)) {
+    lit.add(graphFocus);
+    for (const e of edges) {
+      if (e.from === graphFocus) lit.add(e.to);
+      if (e.to === graphFocus) lit.add(e.from);
+    }
+    if (graphFocus.startsWith('doc:')) {
+      const pay = edges.find(e => e.from === graphFocus && e.type === 'PAYS_TO' && e.shared);
+      if (pay) for (const e of edges) if (e.to === pay.to && e.type === 'PAYS_TO') lit.add(e.from);
+    }
+  }
+  const dim = id => lit.size && !lit.has(id);
+  const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const clip = (s, n) => { s = String(s || ''); return s.length > n ? s.slice(0, n - 1) + '…' : s; };
+  const fillOf = n => {
+    if (n.type === 'IBAN') return n.shared ? '#e11d48' : '#0e7490';
+    if (n.type === 'Document') return n.status === 'approve' ? '#15803d' : n.status === 'critical' ? '#b91c1c' : '#b45309';
+    if (n.type === 'PurchaseOrder') return n.unknown ? '#7f1d1d' : '#854d0e';
+    return '#5b21b6';
+  };
+  const linkWord = { ORDERED_FROM: DE ? 'bestellt bei' : 'ordered from', ISSUED_BY: DE ? 'ausgestellt von' : 'issued by', REFERENCES: DE ? 'nennt' : 'cites', PAYS_TO: DE ? 'zahlt an' : 'pays to' };
+  let paths = '';
+  for (const e of edges) {
+    if (!at.has(e.from) || !at.has(e.to)) continue;
+    const hot = !lit.size || (lit.has(e.from) && lit.has(e.to));
+    const stroke = e.shared ? '#fb7185' : e.type === 'ORDERED_FROM' ? '#fbbf24' : e.type === 'REFERENCES' ? '#93c5fd' : '#c4b5fd';
+    paths += kgEdge(e.from, e.to, stroke, linkWord[e.type] || e.type, hot && e.shared ? 2.2 : 1.3).replace('<path ', `<path opacity="${hot ? 0.9 : 0.12}" `);
+  }
+  let boxes = '';
+  for (const [id, p] of at) {
+    const n = p.n;
+    const sub = n.type === 'Vendor' ? (DE ? 'Lieferant' : 'Vendor')
+      : n.type === 'PurchaseOrder' ? (n.unknown ? (DE ? 'nicht in der Bestellliste' : 'not in the order file') : clip(n.vendor, 22))
+      : n.type === 'Document' ? clip(n.file, 22)
+      : (n.shared ? (DE ? `geteilt · ${n.docs.length} Belege` : `shared · ${n.docs.length} documents`) : (DE ? 'nur ein Lieferant' : 'one vendor'));
+    boxes += kgNode(id, p.x, p.y, NW, 34, fillOf(n), clip(n.label, 20), sub).replace('<g class="node"', `<g class="node" opacity="${dim(id) ? 0.22 : 1}"`);
+  }
+  const heads = cols.map((col, ci) => {
+    const x = PAD + ci * (NW + GAP);
+    return `<text x="${x}" y="16" fill="${col.color}" font-size="10" font-weight="700" letter-spacing="0.06em" font-family="IBM Plex Sans, system-ui, sans-serif">${esc(col.title.toUpperCase())} · ${col.nodes.length}</text>`;
+  }).join('');
+  const focus = graphFocus && at.get(graphFocus);
+  let detail;
+  if (!focus) {
+    const shared = ibans.filter(i => i.shared);
+    detail = docs.length
+      ? (DE
+        ? `Der Graph entsteht aus den gelesenen Belegen und der Bestellliste. ${shared.length ? 'Eine rote IBAN verbindet verschiedene Lieferanten — das ist der IBAN-Ring. Klick auf die rote IBAN zeigt jeden verbundenen Beleg.' : 'Keine IBAN wird von mehreren Lieferanten geteilt.'}`
+        : `The graph is built from the invoices just read and the order file. ${shared.length ? 'A red IBAN links different vendors — that is the IBAN ring. Click the red IBAN to see every connected document.' : 'No IBAN is shared by more than one vendor.'}`)
+      : (DE
+        ? 'Die Bestellungen sind schon verbunden. Lege die Belege ab, dann erscheinen Dokument, Lieferant und IBAN.'
+        : 'The purchase orders are already linked. Drop the receipts and each document, vendor and IBAN joins the graph.');
+  } else {
+    const n = focus.n;
+    const linked = edges.filter(e => e.from === n.id || e.to === n.id);
+    const nameOf = id => at.get(id)?.n.label || id;
+    if (n.type === 'IBAN') {
+      const names = [...new Set(n.docs.map(d => d.vendor))];
+      detail = DE
+        ? `<b>${esc(n.label)}</b> wird von ${n.docs.length} Beleg${n.docs.length === 1 ? '' : 'en'} als Zahlungskonto genannt${n.shared ? ` — ${names.length} verschiedene Lieferanten: ${esc(names.join(', '))}. Unabhängige Lieferanten teilen kein Konto.` : '. Nur ein Lieferant nutzt dieses Konto.'}`
+        : `<b>${esc(n.label)}</b> is the account on ${n.docs.length} document${n.docs.length === 1 ? '' : 's'}${n.shared ? ` — ${names.length} different vendors: ${esc(names.join(', '))}. Independent suppliers do not share an account.` : '. Only one vendor uses this account.'}`;
+    } else if (n.type === 'Document') {
+      const pay = n.iban ? ` → ${n.iban}` : '';
+      detail = DE
+        ? `<b>${esc(n.label)}</b> (${esc(n.file)}) wurde von <b>${esc(n.vendor || '—')}</b> ausgestellt${n.po ? `, nennt Bestellung <b>${esc(n.po)}</b>` : ', ohne Bestellnummer'}${pay ? ` und soll auf <b>${esc(n.iban)}</b> gezahlt werden` : ''}.`
+        : `<b>${esc(n.label)}</b> (${esc(n.file)}) was issued by <b>${esc(n.vendor || '—')}</b>${n.po ? `, cites order <b>${esc(n.po)}</b>` : ', with no order number'}${pay ? ` and asks to be paid to <b>${esc(n.iban)}</b>` : ''}.`;
+    } else if (n.type === 'Vendor') {
+      const docsHere = docNodes.filter(d => d.vendorId === n.id).map(d => d.label);
+      const posHere = poNodes.filter(p => p.vendorId === n.id).map(p => p.label);
+      detail = DE
+        ? `<b>${esc(n.label)}</b> — Bestellungen: ${esc(posHere.join(', ') || '—')}. Belege: ${esc(docsHere.join(', ') || '—')}.`
+        : `<b>${esc(n.label)}</b> — orders: ${esc(posHere.join(', ') || '—')}. Documents: ${esc(docsHere.join(', ') || '—')}.`;
+    } else {
+      detail = DE
+        ? `<b>${esc(n.label)}</b> gehört zu <b>${esc(n.vendor || '—')}</b>. Belege, die diese Nummer nennen, sind damit verbunden.`
+        : `<b>${esc(n.label)}</b> belongs to <b>${esc(n.vendor || '—')}</b>. Documents that cite this number are linked to it.`;
+    }
+    if (n.type !== 'IBAN' && n.type !== 'Document' && n.type !== 'Vendor' && n.type !== 'PurchaseOrder')
+      detail += ' ' + linked.map(e => esc(e.type + ' ' + nameOf(e.from === n.id ? e.to : e.from))).join(', ');
+  }
+  const chip = (k, v) => `<span class="kg-count">${esc(k)} ${v}</span>`;
+  wrap.innerHTML = `
+    <div class="kg-head">
+      <div>
+        <div class="kg-title">${DE ? 'Wissensgraph dieses Stapels' : 'Knowledge graph of this batch'}</div>
+        <div class="kg-sub">${DE
+          ? 'Gebaut aus den Belegen, die Sie gerade abgelegt haben — PDF oder Foto. Jeder Beleg hängt an seinem Lieferanten, der Bestellung, die er nennt, und der IBAN, auf die gezahlt werden soll.'
+          : 'Built from the files you just dropped, PDF or photo. Each document is linked to its vendor, the order it cites, and the IBAN it asks to pay.'}</div>
+        <a class="kg-neo" href="https://console.neo4j.io/projects/da1d0005-8278-4e8b-a661-2d5c68c3e006/studio/bloom" target="_blank" rel="noopener">Open in Neo4j</a>
+      </div>
+      <div class="kg-counts">
+        ${chip(DE ? 'Lieferanten' : 'Vendors', vendors.length)}
+        ${chip(DE ? 'Belege' : 'Documents', docNodes.length)}
+        ${chip('IBANs', ibans.length)}
+        ${chip(DE ? 'Bestellungen' : 'Orders', poNodes.length)}
+        ${chip(DE ? 'Kanten' : 'Links', edges.length)}
+      </div>
+    </div>
+    <div class="kg-legend">
+      <span><i style="background:#5b21b6"></i>${DE ? 'Lieferant' : 'Vendor'}</span>
+      <span><i style="background:#15803d"></i>${DE ? 'Beleg genehmigt' : 'Document approved'}</span>
+      <span><i style="background:#b45309"></i>${DE ? 'Beleg halten' : 'Document on hold'}</span>
+      <span><i style="background:#b91c1c"></i>${DE ? 'Beleg kritisch' : 'Document critical'}</span>
+      <span><i style="background:#854d0e"></i>${DE ? 'Bestellung' : 'Purchase order'}</span>
+      <span><i style="background:#e11d48"></i>${DE ? 'geteilte IBAN' : 'Shared IBAN'}</span>
+    </div>
+    <div class="kg-scroll">
+      ${kgStage('batch', W, H, heads + paths + boxes)}
+      ${deepMapHtml(DE)}
+    </div>
+    <div class="kg-detail">${detail}</div>`;
+  bindGraphInteraction(wrap);
+  mountGraphStudio(wrap, DE);
+  document.getElementById('viewerFilename').textContent = DE ? 'Wissensgraph' : 'Knowledge graph';
+}
+
+document.getElementById('graphBtn').addEventListener('click', () => {
+  graphOpen = !graphOpen;
+  document.getElementById('graphBtn').classList.toggle('active', graphOpen);
+  const area = document.getElementById('viewerArea');
+  if (graphOpen) {
+    graphFocus = currentId != null ? 'doc:' + currentId : null;
+    area.classList.add('graph-mode');
+    renderKnowledgeGraph();
+  } else {
+    area.classList.remove('graph-mode');
+    buildDocPaper(invoices.find(i => i.id === currentId) || null);
+  }
+});
+document.getElementById('kgWrap').addEventListener('click', e => {
+  if (graphDragMoved) { graphDragMoved = false; return; }
+  const g = e.target.closest('[data-nid]');
+  if (!g || !graphOpen) return;
+  if (g.dataset.nid.startsWith('m:') || g.dataset.nid.startsWith('d:')) return;
+  const nid = g.dataset.nid;
+  if (nid.startsWith('doc:')) {
+    const id = +nid.slice(4);
+    currentId = id;
+    graphFocus = nid;
+    document.querySelectorAll('.doc-item').forEach(el => el.classList.toggle('active', +el.dataset.id === id));
+    buildExtraction(invoices.find(i => i.id === id) || null, 'fields');
+  } else graphFocus = graphFocus === nid ? null : nid;
+  renderKnowledgeGraph();
 });
 
 /* ── Theme — default dark on load ─────────────────── */
@@ -2473,7 +3269,11 @@ function revalidateAll() {
   updateStats();
   buildQueue(currentFilter);
   const cur = invoices.find(i => i.id === currentId);
-  if (cur && !cur._runSteps) { buildDocPaper(cur); buildExtraction(cur, activeTabName()); }
+  if (cur && !cur._runSteps) {
+    if (graphOpen) renderKnowledgeGraph();
+    else buildDocPaper(cur);
+    buildExtraction(cur, activeTabName());
+  }
 }
 
 function updateStats() {
@@ -2746,8 +3546,8 @@ function buildVendorEmail(inv, lang) {
         `Net amount plus VAT comes to ${eu(exp)}, but the invoice states ${eu(f.gross)}. Please send us a corrected invoice.`);
   }
   if (has('po', 'warn') && !f.po) {
-    add('Auf der Rechnung ist keine Quellberg-Bestellnummer angegeben, und wir finden zu dieser Lieferung keine offene Bestellung. Bitte teilen Sie uns mit, wer bei Quellberg die Leistung bestellt hat, und geben Sie künftig unsere Bestellnummer (QB-…) auf der Rechnung an.',
-        'The invoice does not show a Quellberg order number, and we cannot find an open order for this delivery. Please tell us who at Quellberg placed the order, and include our order number (QB-…) on future invoices.');
+    add('Auf der Rechnung steht keine Bestellnummer, und zu dieser Lieferung liegt keine offene Bestellung vor. Bitte nennen Sie, wer die Leistung bestellt hat, und setzen Sie die Bestellnummer auf künftige Rechnungen.',
+        'The invoice does not show an order number, and there is no open order for this delivery. Please say who placed the order, and put the order number on future invoices.');
   } else if (has('po', 'err')) {
     const po = APEngine.getPOs()[f.po];
     add(po ? `Die angegebene Bestellnummer ${f.po} ist nicht Ihrem Unternehmen zugeordnet. Bitte prüfen Sie die Angabe und senden Sie uns eine korrigierte Rechnung.`
@@ -2786,8 +3586,8 @@ function buildVendorEmail(inv, lang) {
   const ref = DE
     ? [`Beleg:       ${no || '—'} vom ${d(f.date)}`, `Betrag:      ${inv.gross != null ? eu(inv.gross) + ' brutto' : '—'}`, `Bestellung:  ${f.po || '— (keine Angabe)'}`].join('\n')
     : [`Document:  ${no || '—'} dated ${d(f.date)}`, `Amount:    ${inv.gross != null ? eu(inv.gross) + ' gross' : '—'}`, `Order:     ${f.po || '— (not stated)'}`].join('\n');
-  const sign = DE ? 'Mit freundlichen Grüßen\n\nKreditorenbuchhaltung\nQuellberg GmbH · Getränkemanufaktur\nLimonadenweg 3 · 94032 Passau\nap@quellberg.de'
-                  : 'Kind regards\n\nAccounts Payable\nQuellberg GmbH · Getränkemanufaktur\nLimonadenweg 3 · 94032 Passau, Germany\nap@quellberg.de';
+  const sign = DE ? 'Mit freundlichen Grüßen\n\nKreditorenbuchhaltung\nIR Service'
+                  : 'Kind regards\n\nAccounts Payable\nIR Service';
 
   if (!issues.length && inv.status === 'approve') {
     return {
@@ -2828,8 +3628,8 @@ const QBot = (() => {
   const T = (en, de) => DE() ? de : en;
 
   const KNOWLEDGE = [
-    { en: ['What this app is', 'Quellberg Invoice Review is an accounts-payable assistant for Quellberg GmbH, a lemonade maker in Passau. Supplier receipts (PDFs and photos) are uploaded, read, checked against the open purchase orders in bestellungen.csv and against the rest of the batch, and each one gets a verdict: Approve, Hold or Critical. Nothing is pre-loaded: every result comes from an uploaded document.'],
-      de: ['Was diese App ist', 'Quellberg Invoice Review ist ein Assistent für die Kreditorenbuchhaltung der Quellberg GmbH, einer Limonadenmanufaktur in Passau. Lieferantenbelege (PDFs und Fotos) werden hochgeladen, gelesen, gegen die offenen Bestellungen aus bestellungen.csv und gegen den restlichen Stapel geprüft und erhalten ein Urteil: Genehmigen, Halten oder Kritisch. Nichts ist vorgeladen: jedes Ergebnis stammt aus einem hochgeladenen Beleg.'],
+    { en: ['What this app is', 'IR Service is an invoice review agent. Drop any supplier PDF or photo. It reads the document, checks it against the purchase orders you provide and against the rest of the batch, and gives a verdict: Approve, Hold or Critical. Nothing is tied to one company. Every result comes from the file you uploaded.'],
+      de: ['Was diese App ist', 'IR Service ist ein Agent zur Rechnungsprüfung. Legen Sie ein beliebiges Lieferanten-PDF oder Foto ab. Es liest den Beleg, prüft ihn gegen die Bestellungen, die Sie mitgeben, und gegen den restlichen Stapel, und gibt ein Urteil: Genehmigen, Halten oder Kritisch. Es ist an kein Unternehmen gebunden. Jedes Ergebnis stammt aus der Datei, die Sie hochgeladen haben.'],
       kw: 'app purpose Zweck Rechnungsprüfung about' },
     { en: ['Agent pipeline', 'Each document runs through six steps. READER: renders the PDF and extracts the text layer (or OCR for photos) into fields and line items. VALIDATION: checks arithmetic, VAT, mandatory fields and the purchase order. IBAN RING: validates the IBAN checksum and looks for the same account on other vendors\' documents. VERDICT: rule-based decision, no LLM. AUDIT TRAIL: timestamped log of every step. EMAIL: drafts a query to the vendor.'],
       de: ['Agenten-Pipeline', 'Jeder Beleg durchläuft sechs Schritte. LESER: rendert das PDF und liest die Textebene (bei Fotos per OCR) in Felder und Positionen. PRÜFUNG: prüft Rechnung, Umsatzsteuer, Pflichtangaben und Bestellung. IBAN-RING: prüft die IBAN-Prüfsumme und sucht dasselbe Konto auf Belegen anderer Lieferanten. URTEIL: regelbasierte Entscheidung, ohne KI. PRÜFPROTOKOLL: Zeitstempel für jeden Schritt. E-MAIL: entwirft eine Rückfrage an den Lieferanten.'],
@@ -2852,8 +3652,8 @@ const QBot = (() => {
     { en: ['Mandatory invoice fields (§14 UStG)', 'German VAT law (§14 Abs. 4 UStG) requires on an invoice: invoice number, invoice date, the supplier\'s tax number or VAT ID, the line items, net amount, VAT amount and rate, and gross total. Missing items give a Hold because input VAT cannot be reclaimed.'],
       de: ['Pflichtangaben (§14 UStG)', 'Nach § 14 Abs. 4 UStG muss eine Rechnung enthalten: Rechnungsnummer, Rechnungsdatum, Steuernummer oder USt-IdNr. des Lieferanten, die Positionen, Nettobetrag, Steuerbetrag und Steuersatz sowie den Bruttobetrag. Fehlt etwas, wird der Beleg gehalten, weil die Vorsteuer nicht abgezogen werden kann.'],
       kw: 'Pflichtangaben mandatory fields Steuernummer 14 UStG' },
-    { en: ['VAT check and reverse charge', 'VAT is recomputed as net × rate (19 % standard, 7 % for food) and compared with the printed amount, tolerance €0.02. Net + VAT must equal the gross total. Foreign EU suppliers with reverse charge (§13b UStG) correctly show 0 % VAT; Quellberg self-assesses.'],
-      de: ['Umsatzsteuer und Reverse Charge', 'Die Umsatzsteuer wird als Netto × Steuersatz (19 % regulär, 7 % für Lebensmittel) nachgerechnet und mit dem ausgewiesenen Betrag verglichen, Toleranz 0,02 €. Netto + Steuer muss den Bruttobetrag ergeben. Ausländische EU-Lieferanten mit Reverse Charge (§ 13b UStG) weisen korrekt 0 % aus; Quellberg führt die Steuer selbst ab.'],
+    { en: ['VAT check and reverse charge', 'VAT is recomputed as net × rate (19 % standard, 7 % for food) and compared with the printed amount, tolerance €0.02. Net + VAT must equal the gross total. Foreign EU suppliers with reverse charge (§13b UStG) correctly show 0 % VAT; the buyer self-assesses.'],
+      de: ['Umsatzsteuer und Reverse Charge', 'Die Umsatzsteuer wird als Netto × Steuersatz (19 % regulär, 7 % für Lebensmittel) nachgerechnet und mit dem ausgewiesenen Betrag verglichen, Toleranz 0,02 €. Netto + Steuer muss den Bruttobetrag ergeben. Ausländische EU-Lieferanten mit Reverse Charge (§ 13b UStG) weisen korrekt 0 % aus; der Leistungsempfänger führt die Steuer selbst ab.'],
       kw: 'VAT Umsatzsteuer MwSt Mehrwertsteuer reverse charge 13b' },
     { en: ['Photos and scans (OCR)', 'Photos and scanned PDFs have no text layer. The browser version reads them with built-in OCR (Tesseract.js, German model, runs offline); the arithmetic checks catch misread digits. In the Claude Skill, Claude reads the image instead.'],
       de: ['Fotos und Scans (OCR)', 'Fotos und gescannte PDFs haben keine Textebene. Die Browser-Version liest sie mit eingebauter Texterkennung (Tesseract.js, deutsches Modell, offline); die Rechenprüfungen fangen falsch gelesene Ziffern ab. Im Claude Skill liest stattdessen Claude das Bild.'],
@@ -2915,7 +3715,7 @@ const QBot = (() => {
         return c.s === 'ok' ? ['Umsatzsteuer', f.reverseCharge ? 'Reverse Charge (§ 13b UStG), 0 % korrekt' : `${eu(f.net)} × ${f.vatRate} % = ${eu(exp)}`]
           : ['Umsatzsteuer falsch', `${eu(f.net)} × ${f.vatRate} % = ${eu(exp)}, ausgewiesen ${eu(f.vat)} (Differenz ${eu(Math.round((f.vat - exp) * 100) / 100)})`]; },
       gross: () => c.s === 'ok' ? ['Bruttobetrag', eu(f.gross)] : ['Bruttobetrag falsch', `Netto + Steuer = ${eu(Math.round(((f.net || 0) + (f.vat || 0)) * 100) / 100)}, ausgewiesen ${eu(f.gross)}`],
-      po: () => !f.po ? ['Keine Bestellung', 'Keine Quellberg-Bestellnummer auf dem Beleg; Freigabe durch die Budgetverantwortlichen nötig.']
+      po: () => !f.po ? ['Keine Bestellung', 'Keine Bestellnummer auf dem Beleg; Freigabe durch die Budgetverantwortlichen nötig.']
         : c.s === 'ok' ? ['Bestellung', `${f.po} gefunden`] : ['Bestellnummer passt nicht', `${f.po} ist unbekannt oder gehört zu einem anderen Lieferanten`],
       po_value: () => ['Bestellung ohne Wertfreigabe', `${f.po} ist eine Rahmenbestellung über 0,00 €; netto ${eu(f.net)} ohne Budgetfreigabe.`],
       po_qty: () => { const l = pm.find(l => l.invQty > l.poQty);
@@ -3118,7 +3918,7 @@ const QBot = (() => {
     const ctx = R.hits.concat(R.idx.chunks.filter(c => c.kind === 'batch' && !R.hits.includes(c)))
       .map((c, n) => `[${n + 1}] ${c.title}\n${c.text}`).join('\n\n');
     const lang = DE() ? 'German' : 'English';
-    const prompt = `You are the AI assistant inside "Quellberg Invoice Review", an accounts-payable app. Answer the user's question using ONLY the numbered facts below. ` +
+    const prompt = `You are the AI assistant inside IR Service, an invoice review agent. Answer the user's question using ONLY the numbered facts below. ` +
       `If the facts do not contain the answer, say so. Be concise and concrete (amounts, invoice numbers, vendor names). Use short paragraphs or "- " bullets and **bold** for key items. ` +
       `Cite facts as [n]. Always answer in ${lang}, whatever language the question is in.\n\nFACTS\n${ctx}\n\n` +
       (turns.length ? 'EARLIER IN THIS CHAT\n' + turns.slice(-3).map(h => `user: ${h.q}\nassistant: ${h.text}`).join('\n') + '\n\n' : '') + `QUESTION\n${q}`;
@@ -3544,10 +4344,9 @@ document.getElementById('langToggle').addEventListener('click', e => {
   applyI18n();
   QBot.setLang();
   const inv = invoices.find(i => i.id === currentId);
-  if (inv) {
-    buildDocPaper(inv);
-    buildExtraction(inv, document.querySelector('.ext-tab.active')?.dataset.tab || 'fields');
-  }
+  if (graphOpen) renderKnowledgeGraph();
+  else if (inv) buildDocPaper(inv);
+  if (inv) buildExtraction(inv, document.querySelector('.ext-tab.active')?.dataset.tab || 'fields');
 });
 
 /* ── Draggable column resizers ─────────────────────────── */
