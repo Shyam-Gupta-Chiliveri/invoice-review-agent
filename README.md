@@ -4,7 +4,7 @@
 
 A Claude Skill that decides for every receipt in a folder: **APPROVE** (pay) or **INVESTIGATE** (a person looks), with the reason. PDFs are read from their text layer, photos and scans by OCR or Claude; fixed Python rules decide, so every verdict is reproducible and traceable.
 
-**Live demo — no installation, no terminal:** open https://invoice.138.2.179.154.sslip.io/ in any browser and drop the receipts from `data/` (PDFs and the photo) onto the queue; it reads, checks and decides each one on the spot. · **Code:** https://github.com/Shyam-Gupta-Chiliveri/invoice-review-agent
+**Live demo — no installation, no terminal:** open https://shyam-gupta-chiliveri.github.io/invoice-review-agent/ in any browser and drop the receipts from `data/` (PDFs and the photo) onto the queue; it reads, checks and decides each one on the spot. · **Code:** https://github.com/Shyam-Gupta-Chiliveri/invoice-review-agent
 
 ```
 skill/     the skill: SKILL.md, scripts/ (extract.py, pipeline.py, graph.py, rules.py, review.py), assets/ (bestellungen.csv, extraction schema)
@@ -25,7 +25,7 @@ python skill/scripts/review.py data --out results          # any folder works: r
 ```
 Output: `results.csv` (one line per receipt), `report.md` (investigate first, with reasons), `results.json` (all fields and findings), `graph.json` (vendors, documents, IBANs, orders, and which account is shared).
 
-**Browser:** the live demo is a small Python server on an Oracle Cloud Always Free VM. It opens with no login. Locally: `docker compose up -d --build` → http://localhost:8090. Same rules in JavaScript, plus photo OCR (Tesseract.js, bundled), highlighted PDF fields, IBAN-ring view, vendor email drafts and an EN/DE AI assistant that answers from retrieved facts about the batch. **Knowledge graph** draws how an invoice connects to an order, a vendor and an account (a shared account turns red). **Deeper map** draws how a file becomes a verdict: the fields, the checks, then the rules — Approve, Hold or Critical. The same two maps are in [Neo4j Bloom](https://console.neo4j.io/projects/da1d0005-8278-4e8b-a661-2d5c68c3e006/studio/bloom).
+**Browser:** the live demo is a GitHub Pages site. It opens with no login. Locally: `docker compose up -d --build` → http://localhost:8090. Same rules in JavaScript, plus photo OCR (Tesseract.js, bundled), highlighted PDF fields, IBAN-ring view, vendor email drafts and an EN/DE AI assistant that answers from retrieved facts about the batch. **Knowledge graph** draws how an invoice connects to an order, a vendor and an account (a shared account turns red). **Deeper map** draws how a file becomes a verdict: the fields, the checks, then the rules — Approve, Hold or Critical. The same two maps are in [Neo4j Bloom](https://console.neo4j.io/projects/da1d0005-8278-4e8b-a661-2d5c68c3e006/studio/bloom).
 
 ## How it decides
 

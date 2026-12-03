@@ -4,7 +4,7 @@
 
 Ein Claude Skill, der für jeden Beleg in einem Ordner entscheidet: **APPROVE** (zahlen) oder **INVESTIGATE** (ein Mensch prüft), jeweils mit Begründung. PDFs werden aus ihrer Textebene gelesen, Fotos und Scans per OCR oder von Claude; feste Python-Regeln entscheiden, daher ist jedes Urteil reproduzierbar und nachvollziehbar.
 
-**Live-Demo — keine Installation, kein Terminal:** https://invoice.138.2.179.154.sslip.io/ in einem beliebigen Browser öffnen und die Belege aus `data/` (PDFs und das Foto) auf die Warteschlange ziehen; jeder Beleg wird sofort gelesen, geprüft und entschieden. · **Code:** https://github.com/Shyam-Gupta-Chiliveri/invoice-review-agent
+**Live-Demo — keine Installation, kein Terminal:** https://shyam-gupta-chiliveri.github.io/invoice-review-agent/ in einem beliebigen Browser öffnen und die Belege aus `data/` (PDFs und das Foto) auf die Warteschlange ziehen; jeder Beleg wird sofort gelesen, geprüft und entschieden. · **Code:** https://github.com/Shyam-Gupta-Chiliveri/invoice-review-agent
 
 ```
 skill/     der Skill: SKILL.md, scripts/ (extract.py, pipeline.py, graph.py, rules.py, review.py), assets/ (bestellungen.csv, Extraktionsschema)
@@ -25,7 +25,7 @@ python skill/scripts/review.py data --out results          # jeder Ordner geht: 
 ```
 Ausgabe: `results.csv` (eine Zeile pro Beleg), `report.md` (zu prüfende Belege zuerst, mit Gründen), `results.json` (alle Felder und Befunde), `graph.json` (Lieferanten, Belege, IBANs, Bestellungen und welches Konto geteilt ist).
 
-**Browser:** die Live-Demo ist ein kleiner Python-Server auf einer Oracle Cloud Always Free VM und öffnet ohne Anmeldung. Lokal: `docker compose up -d --build` → http://localhost:8090. Dieselben Regeln in JavaScript, dazu Foto-OCR (Tesseract.js, mitgeliefert), markierte PDF-Felder, IBAN-Ring-Ansicht, E-Mail-Entwürfe an Lieferanten und ein KI-Assistent (DE/EN), der aus gefundenen Fakten über den Stapel antwortet. Der **Wissensgraph** zeigt, wie eine Rechnung mit Bestellung, Lieferant und Konto zusammenhängt (ein geteiltes Konto wird rot). Die **tiefere Abbildung** zeigt, wie aus einer Datei ein Urteil wird: Felder, Prüfungen, dann die Regeln — Approve, Hold oder Critical. Dieselben zwei Karten liegen in [Neo4j Bloom](https://console.neo4j.io/projects/da1d0005-8278-4e8b-a661-2d5c68c3e006/studio/bloom).
+**Browser:** die Live-Demo ist eine GitHub-Pages-Seite und öffnet ohne Anmeldung. Lokal: `docker compose up -d --build` → http://localhost:8090. Dieselben Regeln in JavaScript, dazu Foto-OCR (Tesseract.js, mitgeliefert), markierte PDF-Felder, IBAN-Ring-Ansicht, E-Mail-Entwürfe an Lieferanten und ein KI-Assistent (DE/EN), der aus gefundenen Fakten über den Stapel antwortet. Der **Wissensgraph** zeigt, wie eine Rechnung mit Bestellung, Lieferant und Konto zusammenhängt (ein geteiltes Konto wird rot). Die **tiefere Abbildung** zeigt, wie aus einer Datei ein Urteil wird: Felder, Prüfungen, dann die Regeln — Approve, Hold oder Critical. Dieselben zwei Karten liegen in [Neo4j Bloom](https://console.neo4j.io/projects/da1d0005-8278-4e8b-a661-2d5c68c3e006/studio/bloom).
 
 ## Wie entschieden wird
 
