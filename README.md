@@ -25,7 +25,7 @@ python skill/scripts/review.py data --out results          # any folder works: r
 ```
 Output: `results.csv` (one line per receipt), `report.md` (investigate first, with reasons), `results.json` (all fields and findings), `graph.json` (vendors, documents, IBANs, orders, and which account is shared).
 
-**Browser:** the live demo is a GitHub Pages site. It opens with no login. Locally: `docker compose up -d --build` → http://localhost:8090. Same rules in JavaScript, plus photo OCR (Tesseract.js, bundled), highlighted PDF fields, IBAN-ring view, vendor email drafts and an EN/DE AI assistant that answers from retrieved facts about the batch. **Knowledge graph** draws how an invoice connects to an order, a vendor and an account (a shared account turns red). **Deeper map** draws how a file becomes a verdict: the fields, the checks, then the rules — Approve, Hold or Critical. The same two maps are in [Neo4j Bloom](https://console.neo4j.io/projects/da1d0005-8278-4e8b-a661-2d5c68c3e006/studio/bloom).
+**Browser:** the live demo is a GitHub Pages site. It opens with no login. Locally: `docker compose up -d --build` → http://localhost:8090. Same rules in JavaScript, plus photo OCR (Tesseract.js, bundled), highlighted PDF fields, IBAN-ring view, vendor email drafts and an EN/DE AI assistant that answers from retrieved facts about the batch. **Knowledge graph** draws how an invoice connects to an order, a vendor and an account (a shared account turns red). **Deeper map** draws how a file becomes a verdict: the fields, the checks, then the rules — Approve, Hold or Critical. Both maps, Invoice map and Deeper map, are in the free AuraDB database Invoice review: [Neo4j Bloom](https://console.neo4j.io/projects/da1d0005-8278-4e8b-a661-2d5c68c3e006/studio/bloom).
 
 ## How it decides
 
@@ -52,7 +52,7 @@ Output: `results.csv` (one line per receipt), `report.md` (investigate first, wi
 - **No LLM in the decision.** Payments need reproducible, auditable verdicts; the model only reads.
 - **No model reading of text PDFs.** The text layer is exact, fast and free; OCR and Claude are used only where there is no text.
 - **No vendor master, payment history or ERP link.** Not in the test data. With a vendor master, "shared IBAN" becomes "IBAN differs from the master".
-- **No approval workflow.** The skill decides and writes files; people act on `report.md`. Neo4j Bloom shows the two maps. It does not release a payment.
+- **No approval workflow.** The skill decides and writes files; people act on `report.md`. Neo4j Bloom on that free database shows the two maps. It does not release a payment.
 - **Two judgment calls, each one line in `rules.py`:** a shared IBAN is do-not-pay; a receipt without an order is always investigated (an amount limit can be added).
 
 ## Enterprise deployment
